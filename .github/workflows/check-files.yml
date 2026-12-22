@@ -1,0 +1,62 @@
+name: Check for course files that must not be published
+
+# Runs on every change. Browser uploads skip .gitignore, so this catches
+# slides, books, recordings and very large files that slipped in.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Look for blocked file types and large files
+        shell: bash
+        run: |
+          blocked='\.(pdf|ppt|pptx|doc|docx|xls|xlsx|epub|djvu|mp4|mkv|mov|avi|webm|mp3|m4a|wav|ogg|zip|rar|7z)$'
+          max_bytes=$((5 * 1024 * 1024))   # 5 MB
+
+          bad_type=$(git -c core.quotePath=false ls-files | grep -iE "$blocked" || true)
+          too_big=""
+          while IFS= read -r -d '' f; do
+            size=$(stat -c %s "$f")
+            if [ "$size" -gt "$max_bytes" ]; then
+              too_big+="$f ($((size / 1024 / 1024)) MB)"$'\n'
+            fi
+          done < <(git ls-files -z)
+          too_big=${too_big%$'\n'}
+
+          if [ -z "$bad_type" ] && [ -z "$too_big" ]; then
+            echo "✅ No blocked files found." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "## ❌ These files must not be in this public repository"
+            echo ""
+            echo "فایل‌های زیر نباید در این مخزن عمومی باشند. لطفاً آن‌ها را پاک کنید و به مدیر مخزن خبر دهید."
+            echo ""
+            if [ -n "$bad_type" ]; then
+              echo "### Blocked file types (slides, books, recordings, archives)"
+              echo "$bad_type" | sed 's/^/- `/; s/$/`/'
+            fi
+            if [ -n "$too_big" ]; then
+              echo "### Larger than 5 MB"
+              echo "$too_big" | sed 's/^/- /'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -n "$bad_type" ]; then
+            while IFS= read -r f; do echo "::error file=$f::Blocked file type: course files must not be published here."; done <<< "$bad_type"
+          fi
+          if [ -n "$too_big" ]; then
+            while IFS= read -r f; do echo "::error::File larger than 5 MB: $f"; done <<< "$too_big"
+          fi
+          exit 1
