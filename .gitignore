@@ -1,0 +1,26 @@
+# ── Private raw materials: NEVER published ──
+_private/
+**/_private/
+
+# ── Copyrighted / heavy course files (keep them local or in NotebookLM) ──
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.mp3
+*.m4a
+*.wav
+*.zip
+*.rar
+
+# ── OS / editor ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.obsidian/workspace*
