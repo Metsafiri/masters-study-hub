@@ -8,6 +8,11 @@
 
 | درس | استاد | خلاصه‌ها | نقشه ذهنی | آزمون |
 |-----|-------|---------|-----------|-------|
+| [تصمیم‌گیری برای مدیران](courses/decision-making-for-managers/) | - | [briefs](courses/decision-making-for-managers/briefs/) | [mindmaps](courses/decision-making-for-managers/mindmaps/) | [quizzes](courses/decision-making-for-managers/quizzes/) |
+| [اخلاق در کسب و کار](courses/business-ethics/) | - | [briefs](courses/business-ethics/briefs/) | [mindmaps](courses/business-ethics/mindmaps/) | [quizzes](courses/business-ethics/quizzes/) |
+| [نظریه‌های سازمان و مدیریت](courses/organization-management-theories/) | - | [briefs](courses/organization-management-theories/briefs/) | [mindmaps](courses/organization-management-theories/mindmaps/) | [quizzes](courses/organization-management-theories/quizzes/) |
+| [مدیریت عملیات](courses/operations-management/) | - | [briefs](courses/operations-management/briefs/) | [mindmaps](courses/operations-management/mindmaps/) | [quizzes](courses/operations-management/quizzes/) |
+| [اصول اقتصاد](courses/principles-of-economics/) | - | [briefs](courses/principles-of-economics/briefs/) | [mindmaps](courses/principles-of-economics/mindmaps/) | [quizzes](courses/principles-of-economics/quizzes/) |
 <!-- COURSES-TABLE -->
 
 > برای افزودن درس جدید (در PowerShell، داخل پوشه‌ی مخزن):
