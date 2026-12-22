@@ -21,13 +21,21 @@ jobs:
         shell: bash
         run: |
           blocked='\.(pdf|ppt|pptx|doc|docx|xls|xlsx|epub|djvu|mp4|mkv|mov|avi|webm|mp3|m4a|wav|ogg|zip|rar|7z)$'
-          max_bytes=$((5 * 1024 * 1024))   # 5 MB
+          max_bytes=$((5 * 1024 * 1024))   # 5 MB for everything else
 
-          bad_type=$(git -c core.quotePath=false ls-files | grep -iE "$blocked" || true)
+          # Our own AI-made briefs (PDF) and podcasts are allowed in their folders
+          allowed='^courses/[^/]+/(briefs/[^/]+\.pdf|podcasts/[^/]+\.(mp3|m4a))$'
+
+          bad_type=$(git -c core.quotePath=false ls-files | grep -iE "$blocked" | grep -viE "$allowed" || true)
           too_big=""
           while IFS= read -r -d '' f; do
             size=$(stat -c %s "$f")
-            if [ "$size" -gt "$max_bytes" ]; then
+            limit=$max_bytes
+            case "$f" in
+              courses/*/podcasts/*) limit=$((40 * 1024 * 1024)) ;;   # podcasts: 40 MB
+              courses/*/briefs/*.pdf|courses/*/briefs/*.PDF) limit=$((10 * 1024 * 1024)) ;;   # PDF briefs: 10 MB
+            esac
+            if [ "$size" -gt "$limit" ]; then
               too_big+="$f ($((size / 1024 / 1024)) MB)"$'\n'
             fi
           done < <(git ls-files -z)
@@ -48,7 +56,7 @@ jobs:
               echo "$bad_type" | sed 's/^/- `/; s/$/`/'
             fi
             if [ -n "$too_big" ]; then
-              echo "### Larger than 5 MB"
+              echo "### Too large (podcasts 40 MB, PDF briefs 10 MB, other files 5 MB)"
               echo "$too_big" | sed 's/^/- /'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
@@ -57,6 +65,6 @@ jobs:
             while IFS= read -r f; do echo "::error file=$f::Blocked file type: course files must not be published here."; done <<< "$bad_type"
           fi
           if [ -n "$too_big" ]; then
-            while IFS= read -r f; do echo "::error::File larger than 5 MB: $f"; done <<< "$too_big"
+            while IFS= read -r f; do echo "::error::File too large: $f"; done <<< "$too_big"
           fi
           exit 1

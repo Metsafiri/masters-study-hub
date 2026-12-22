@@ -18,6 +18,14 @@ _private/
 *.zip
 *.rar
 
+# ── Exceptions: our own AI-made study files that the website publishes ──
+!courses/*/briefs/*.pdf
+!courses/*/podcasts/*.mp3
+!courses/*/podcasts/*.m4a
+
+# ── Built website (made by scripts/build-site.py) ──
+_site/
+
 # ── OS / editor ──
 .DS_Store
 Thumbs.db
