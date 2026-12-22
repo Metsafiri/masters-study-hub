@@ -73,7 +73,10 @@ flowchart LR
 
 ## 🤝 مشارکت
 
-هم‌کلاسی‌ها خوش آمدید! راهنما: [CONTRIBUTING.md](CONTRIBUTING.md)
+هم‌کلاسی‌ها خوش آمدید!
+
+- 📘 **تازه‌کار هستید؟** [راهنمای قدم‌به‌قدم افزودن فایل](docs/guide-adding-files.md) — بدون نیاز به نصب برنامه
+- 📏 قوانین و قراردادها: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 📄 مجوز
 
