@@ -28,6 +28,7 @@ FOLDERS = {
 }
 KEEP_EXT = {".md", ".pdf", ".mp3", ".m4a", ".html", ".htm", ".png", ".jpg", ".jpeg", ".webp", ".svg"}
 PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+EXAM_NAMES = {"midterm": "میان‌ترم", "final": "پایان‌ترم", "summary": "جمع‌بندی کل درس"}
 
 
 def read(p: Path) -> str:
@@ -182,7 +183,7 @@ def build(src: Path, out: Path) -> dict:
         if d.is_dir():
             for f in sorted(d.iterdir()):
                 if f.is_file() and (item := add_file(f)):
-                    item["title"] = item.pop("_title", None) or f.stem
+                    item["title"] = item.pop("_title", None) or EXAM_NAMES.get(f.stem.lower(), f.stem)
                     exam.append(item)
 
         # Copy pictures that sit elsewhere in the course (linked from Markdown)
