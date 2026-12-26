@@ -4,7 +4,7 @@
 
 ## 🌐 [ورود به سایت مطالعه ←](https://metsafiri.github.io/masters-study-hub/)
 
-پادکست، خلاصه‌ی PDF، نقشه‌ی ذهنی تعاملی، نمونه سؤال و فلش‌کارت هر جلسه — روی موبایل و کامپیوتر.
+پادکست، خلاصه‌ی PDF، نقشه‌ی ذهنی تعاملی، نمونه سؤال، فلش‌کارت و تمرین‌های حل‌شده — روی موبایل و کامپیوتر.
 
 ---
 
@@ -39,6 +39,7 @@ courses/<نام-درس>/
 ├── mindmaps/        ← نقشه‌ی ذهنی تعاملی (html) یا Mermaid (md)
 ├── quizzes/         ← نمونه سؤال تستی و تشریحی + پاسخ
 ├── flashcards/      ← فلش‌کارت (قابل وارد کردن در Anki)
+├── assignments/     ← تمرین‌ها با پاسخ کامل (md یا pdf) — پس از مهلت تحویل
 └── exam-prep/       ← جمع‌بندی و برگه‌ی مرور شب امتحان (md یا pdf)
 ```
 
@@ -69,6 +70,7 @@ flowchart LR
 | جزوه‌ی آمادگی امتحان | [prompts/06-exam-prep.md](prompts/06-exam-prep.md) |
 | یادداشت از متن/فیلم جلسه | [prompts/07-lecture-notes.md](prompts/07-lecture-notes.md) |
 | نقشه‌ی ذهنی تعاملی (HTML) | [prompts/08-html-mindmap.md](prompts/08-html-mindmap.md) |
+| حل تمرین با پاسخ تشریحی | [prompts/09-assignment.md](prompts/09-assignment.md) |
 
 ## ⚠️ قانون کپی‌رایت (مهم!)
 

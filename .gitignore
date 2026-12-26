@@ -21,6 +21,7 @@ _private/
 # ── Exceptions: our own AI-made study files that the website publishes ──
 !courses/*/briefs/*.pdf
 !courses/*/exam-prep/*.pdf
+!courses/*/assignments/*.pdf
 !courses/*/podcasts/*.mp3
 !courses/*/podcasts/*.m4a
 

@@ -2,7 +2,7 @@
 
 Reads every course under courses/, collects each session's files
 (brief PDF/Markdown, podcast, HTML or Mermaid mind map, quiz, flashcards,
-lecture notes, exam prep), writes _site/data.json and copies the files
+lecture notes, exam prep, assignments), writes _site/data.json and copies the files
 next to the page in site/.
 
 Usage:  python scripts/build-site.py [--src REPO_DIR] [--out OUT_DIR]
@@ -28,6 +28,7 @@ FOLDERS = {
 }
 KEEP_EXT = {".md", ".pdf", ".mp3", ".m4a", ".html", ".htm", ".png", ".jpg", ".jpeg", ".webp", ".svg"}
 PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+ASSIGNMENT_RE = r"(?:hw|assignment|tamrin)-?(\d+)"
 EXAM_NAMES = {"midterm": "میان‌ترم", "final": "پایان‌ترم", "summary": "جمع‌بندی کل درس"}
 
 
@@ -147,6 +148,7 @@ def build(src: Path, out: Path) -> dict:
         info = course_info(course_dir)
         sessions: dict[str, dict] = {}
         exam = []
+        assignments: dict[str, dict] = {}
 
         def add_file(path: Path) -> dict | None:
             if path.suffix.lower() not in KEEP_EXT or path.name.lower() == "readme.md":
@@ -164,6 +166,7 @@ def build(src: Path, out: Path) -> dict:
                 item["reviewed_by"] = fm.get("reviewed_by", "")
                 item["generated_with"] = fm.get("generated_with", "")
                 item["_title"] = fm.get("title") or first_heading(body)
+                item["due"] = fm.get("due", "")
             return item
 
         for folder, kind in FOLDERS.items():
@@ -185,6 +188,30 @@ def build(src: Path, out: Path) -> dict:
                 if f.is_file() and (item := add_file(f)):
                     item["title"] = item.pop("_title", None) or EXAM_NAMES.get(f.stem.lower(), f.stem)
                     exam.append(item)
+
+        d = course_dir / "assignments"
+        if d.is_dir():
+            for f in sorted(d.iterdir()):
+                if f.is_file() and (item := add_file(f)):
+                    a = assignments.setdefault(f.stem, {"key": f.stem, "files": []})
+                    a["files"].append(item)
+        assignment_list = []
+        for key, a in assignments.items():
+            md = [i for i in a["files"] if i["type"] == "md"]
+            m = re.search(ASSIGNMENT_RE, key, re.I) or re.search(r"(\d+)$", key)
+            num = int(m.group(1)) if m else None
+            a.update(
+                number=num,
+                label=f"تمرین {str(num).translate(PERSIAN_DIGITS)}" if num is not None else key,
+                title=next((i.get("_title") for i in md if i.get("_title")), "") or "",
+                due=next((i.get("due") for i in md if i.get("due")), ""),
+                reviewed=bool(md) and all(i.get("status") == "reviewed" for i in md),
+                updated=max((i["updated"] for i in a["files"]), default=""),
+            )
+            for i in a["files"]:
+                i.pop("_title", None)
+            assignment_list.append(a)
+        assignment_list.sort(key=lambda a: (a["number"] is None, a["number"] or 0, a["key"]))
 
         # Copy pictures that sit elsewhere in the course (linked from Markdown)
         for f in course_dir.rglob("*"):
@@ -216,7 +243,7 @@ def build(src: Path, out: Path) -> dict:
         session_list.sort(key=lambda s: (s["number"] is None, s["number"] or 0, s["key"]))
 
         counts = {k: sum(1 for s in session_list if k in s["files"]) for k in FOLDERS.values()}
-        courses.append({"slug": course_dir.name, **info, "sessions": session_list, "exam": exam, "counts": counts})
+        courses.append({"slug": course_dir.name, **info, "sessions": session_list, "exam": exam, "assignments": assignment_list, "counts": counts})
 
     data = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "repo": repo_url(src), "courses": courses}
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

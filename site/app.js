@@ -67,11 +67,12 @@ function homePage() {
   const cards = DATA.courses.map((c, i) => {
     const n = c.sessions.length;
     const chips = ["podcast", "brief", "mindmap", "quiz", "flashcards"].map((k) =>
-      `<li class="chip ${c.counts[k] ? "on" : ""}">${KINDS[k].icon} ${fa(c.counts[k] || 0)} ${KINDS[k].label}</li>`).join("");
+      `<li class="chip ${c.counts[k] ? "on" : ""}">${KINDS[k].icon} ${fa(c.counts[k] || 0)} ${KINDS[k].label}</li>`).join("")
+      + `<li class="chip ${c.assignments?.length ? "on" : ""}">📝 ${fa(c.assignments?.length || 0)} تمرین</li>`;
     return `<a class="card" href="#/c/${c.slug}">
       <div class="card-icon" aria-hidden="true">${COURSE_ICONS[i % COURSE_ICONS.length]}</div>
       <h2>${esc(c.title)}</h2>
-      <p class="who">${c.instructor ? "استاد: " + esc(c.instructor) + " · " : ""}${n ? fa(n) + " جلسه" : "به‌زودی"}</p>
+      <p class="who">${c.instructor ? "استاد: " + esc(c.instructor) + " · " : ""}${n || c.assignments?.length ? [n ? fa(n) + " جلسه" : "", c.assignments?.length ? fa(c.assignments.length) + " تمرین" : ""].filter(Boolean).join(" · ") : "به‌زودی"}</p>
       <ul class="chips">${chips}</ul>
     </a>`;
   }).join("");
@@ -90,6 +91,7 @@ function homePage() {
         <li>🎧 <b>${fa(count("podcast"))}</b> پادکست</li>
         <li>🧠 <b>${fa(count("mindmap"))}</b> نقشه‌ی ذهنی</li>
         <li>❓ <b>${fa(count("quiz"))}</b> آزمون</li>
+        <li>📝 <b>${fa(DATA.courses.reduce((n, c) => n + (c.assignments?.length || 0), 0))}</b> تمرین حل‌شده</li>
       </ul>
     </section>
     <div class="grid">${cards}</div>
@@ -111,7 +113,7 @@ function coursePage(slug) {
   const c = findCourse(slug);
   if (!c) return notFound();
   const repo = DATA.repo;
-  const empty = `<div class="panel empty-note">هنوز محتوایی برای این درس اضافه نشده.
+  const empty = `<div class="panel empty-note">هنوز جلسه‌ای برای این درس اضافه نشده.
     ${repo ? `<a href="${repo}/blob/main/docs/guide-adding-files.md">اولین نفر باشید ←</a>` : ""}</div>`;
   const exam = c.exam.length ? `
     <h2 class="section-title">🎯 آمادگی امتحان</h2>
@@ -131,8 +133,42 @@ function coursePage(slug) {
       </div>
     </div>
     ${exam}
+    ${assignmentList(c)}
     <h2 class="section-title">📚 جلسات</h2>
     ${c.sessions.length ? `<ul class="sessions">${c.sessions.map((s) => sessionRow(c, s)).join("")}</ul>` : empty}`, c.title);
+}
+
+function assignmentList(c) {
+  if (!c.assignments?.length) return "";
+  return `<h2 class="section-title">📝 تمرین‌ها</h2>
+    <ul class="sessions">${c.assignments.map((a) => `<li><a class="session" href="#/c/${c.slug}/hw/${encodeURIComponent(a.key)}">
+      <span class="num">${a.number != null ? fa(a.number) : "📝"}</span>
+      <span class="t">${esc(a.title) || esc(a.label)}<small>${[a.title ? esc(a.label) : "", a.due ? "مهلت: " + esc(fa(a.due)) : "", a.reviewed ? "✓ بازبینی‌شده" : "", a.files.some((f) => f.type === "pdf") ? "PDF" : ""].filter(Boolean).join(" · ")}</small></span>
+      <span class="icons"><span class="on" title="پاسخ دارد">✅</span></span></a></li>`).join("")}</ul>`;
+}
+
+function assignmentPage(slug, key) {
+  const c = findCourse(slug);
+  const a = c?.assignments?.find((x) => x.key === key);
+  if (!a) return notFound();
+  const i = c.assignments.indexOf(a);
+  const prev = c.assignments[i - 1], next = c.assignments[i + 1];
+  const hw = (x) => `#/c/${c.slug}/hw/${encodeURIComponent(x.key)}`;
+  setPage(`
+    <nav class="crumbs"><a href="#/">درس‌ها</a> / <a href="#/c/${c.slug}">${esc(c.title)}</a> / ${esc(a.label)}</nav>
+    <div class="page-head">
+      <div>
+        <h1>📝 ${esc(a.title) || esc(a.label)}</h1>
+        <p class="sub">${[esc(c.title), esc(a.label), a.due ? "مهلت تحویل: " + esc(fa(a.due)) : ""].filter(Boolean).join(" · ")}</p>
+      </div>
+      <div class="row">
+        ${prev ? `<a class="btn" href="${hw(prev)}">→ ${esc(prev.label)}</a>` : ""}
+        ${next ? `<a class="btn" href="${hw(next)}">${esc(next.label)} ←</a>` : ""}
+      </div>
+    </div>
+    <p class="notice">💡 اول خودتان حل کنید، بعد روی «پاسخ» بزنید. این پاسخ‌ها برای یادگیری‌اند — تمرین خودتان را با کلمات خودتان بنویسید.</p>
+    <section class="panel" id="panel"></section>`, `${a.title || a.label} — ${c.title}`);
+  renderKind("assignment", a.files);
 }
 
 function sessionPage(slug, key, tab) {
@@ -197,6 +233,7 @@ function aboutPage() {
         <li><b>📄 خلاصه:</b> یک‌صفحه‌ای از نکات کلیدی جلسه، به‌صورت PDF یا متن.</li>
         <li><b>🧠 نقشه‌ی ذهنی:</b> تصویر کلی ارتباط مفاهیم. در نقشه‌های تعاملی می‌توانید شاخه‌ها را باز و بسته کنید.</li>
         <li><b>❓ نمونه سؤال:</b> اول خودتان جواب دهید، بعد روی «پاسخ» بزنید.</li>
+        <li><b>📝 تمرین‌ها:</b> تمرین‌های درس با پاسخ کامل؛ برای یادگیری — تمرین خودتان را با کلمات خودتان بنویسید.</li>
         <li><b>🃏 فلش‌کارت:</b> روی کارت بزنید تا برگردد؛ برای Anki هم قابل دانلود است.</li>
       </ul>
       <h2>⚠️ قابل اعتماد است؟</h2>
@@ -258,7 +295,7 @@ async function renderKind(kind, items) {
   const panel = document.getElementById("panel");
   if (!panel || !items?.length) return;
   // Prefer PDF for briefs and HTML for mind maps; other versions are offered as a switch.
-  const pref = { brief: ["pdf", "md"], mindmap: ["html", "htm", "md", "png", "jpg", "jpeg", "webp", "svg"] }[kind] || [];
+  const pref = { brief: ["pdf", "md"], assignment: ["md", "pdf"], mindmap: ["html", "htm", "md", "png", "jpg", "jpeg", "webp", "svg"] }[kind] || [];
   const sorted = [...items].sort((a, b) => (pref.indexOf(a.type) + 99) % 99 - (pref.indexOf(b.type) + 99) % 99);
   const names = { pdf: "PDF", md: "متن", html: "تعاملی", htm: "تعاملی", png: "تصویر", jpg: "تصویر", jpeg: "تصویر", webp: "تصویر", svg: "تصویر" };
 
@@ -390,6 +427,7 @@ function route() {
   window.scrollTo(0, 0);
   if (parts[0] === "c" && parts[2] === "s") return sessionPage(parts[1], parts[3], parts[4]);
   if (parts[0] === "c" && parts[2] === "exam") return examPage(parts[1], parts[3]);
+  if (parts[0] === "c" && parts[2] === "hw") return assignmentPage(parts[1], parts[3]);
   if (parts[0] === "c" && parts[1]) return coursePage(parts[1]);
   if (parts[0] === "about") return aboutPage();
   return homePage();

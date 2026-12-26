@@ -23,8 +23,8 @@ jobs:
           blocked='\.(pdf|ppt|pptx|doc|docx|xls|xlsx|epub|djvu|mp4|mkv|mov|avi|webm|mp3|m4a|wav|ogg|zip|rar|7z)$'
           max_bytes=$((5 * 1024 * 1024))   # 5 MB for everything else
 
-          # Our own AI-made PDFs (briefs, exam prep) and podcasts are allowed in their folders
-          allowed='^courses/[^/]+/((briefs|exam-prep)/[^/]+\.pdf|podcasts/[^/]+\.(mp3|m4a))$'
+          # Our own AI-made PDFs (briefs, exam prep, assignment answers) and podcasts are allowed in their folders
+          allowed='^courses/[^/]+/((briefs|exam-prep|assignments)/[^/]+\.pdf|podcasts/[^/]+\.(mp3|m4a))$'
 
           bad_type=$(git -c core.quotePath=false ls-files | grep -iE "$blocked" | grep -viE "$allowed" || true)
           too_big=""
@@ -33,7 +33,7 @@ jobs:
             limit=$max_bytes
             case "$f" in
               courses/*/podcasts/*) limit=$((40 * 1024 * 1024)) ;;   # podcasts: 40 MB
-              courses/*/briefs/*.pdf|courses/*/briefs/*.PDF|courses/*/exam-prep/*.pdf|courses/*/exam-prep/*.PDF) limit=$((10 * 1024 * 1024)) ;;   # PDFs: 10 MB
+              courses/*/briefs/*.pdf|courses/*/briefs/*.PDF|courses/*/exam-prep/*.pdf|courses/*/exam-prep/*.PDF|courses/*/assignments/*.pdf|courses/*/assignments/*.PDF) limit=$((10 * 1024 * 1024)) ;;   # PDFs: 10 MB
             esac
             if [ "$size" -gt "$limit" ]; then
               too_big+="$f ($((size / 1024 / 1024)) MB)"$'\n'
