@@ -104,7 +104,7 @@ function sessionRow(c, s, prefix) {
   const label = prefix ? `${esc(prefix)} · ${esc(s.label)}` : esc(s.label);
   return `<li><a class="session" href="#/c/${c.slug}/s/${encodeURIComponent(s.key)}">
     <span class="num">${s.number != null ? fa(s.number) : "•"}</span>
-    <span class="t">${esc(s.title) || label}<small>${[s.title ? label : "", s.reviewed ? "✓ بازبینی‌شده" : "", fmtDate(s.updated)].filter(Boolean).join(" · ")}</small></span>
+    <span class="t">${esc(s.title) || label}<small>${[s.title ? label : "", s.date ? "📅 " + fa(s.date) : fmtDate(s.updated), s.reviewed ? "✓ بازبینی‌شده" : ""].filter(Boolean).join(" · ")}</small></span>
     <span class="icons" aria-label="محتوای موجود">${icons}</span>
   </a></li>`;
 }
@@ -118,7 +118,7 @@ function coursePage(slug) {
   const exam = c.exam.length ? `
     <h2 class="section-title">🎯 آمادگی امتحان</h2>
     <ul class="sessions">${c.exam.map((e, i) => `<li><a class="session" href="#/c/${c.slug}/exam/${i}">
-      <span class="num">🎯</span><span class="t">${esc(e.title)}<small>${e.type === "pdf" ? "PDF" : ""} ${fmtDate(e.updated)}</small></span><span></span></a></li>`).join("")}</ul>` : "";
+      <span class="num">🎯</span><span class="t">${esc(e.title)}<small>${[e.type === "pdf" ? "PDF" : "", e.date ? "📅 " + fa(e.date) : fmtDate(e.updated)].filter(Boolean).join(" · ")}</small></span><span></span></a></li>`).join("")}</ul>` : "";
 
   setPage(`
     <nav class="crumbs"><a href="#/">درس‌ها</a> / ${esc(c.title)}</nav>
@@ -186,7 +186,7 @@ function sessionPage(slug, key, tab) {
     <div class="page-head">
       <div>
         <h1>${esc(s.title) || esc(s.label)}</h1>
-        <p class="sub">${esc(c.title)} · ${esc(s.label)}</p>
+        <p class="sub">${[esc(c.title), esc(s.label), s.date ? "📅 تاریخ کلاس: " + fa(s.date) : ""].filter(Boolean).join(" · ")}</p>
       </div>
       <div class="row">
         ${prev ? `<a class="btn" href="#/c/${c.slug}/s/${encodeURIComponent(prev.key)}">→ ${esc(prev.label)}</a>` : ""}

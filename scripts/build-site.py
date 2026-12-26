@@ -66,6 +66,18 @@ def first_heading(body: str) -> str | None:
     return None
 
 
+# File names may end with the class date (Solar Hijri): week-01-1405-09-11.pdf
+DATE_SUFFIX = re.compile(r"^(?P<base>.+?)-(?P<y>1[34]\d\d)-(?P<m>\d{1,2})-(?P<d>\d{1,2})$")
+
+
+def split_stem(stem: str) -> tuple[str, str]:
+    """'week-01-1405-09-11' -> ('week-01', '1405/09/11'); names without a date are kept."""
+    m = DATE_SUFFIX.match(stem)
+    if not m or not (1 <= int(m["m"]) <= 12 and 1 <= int(m["d"]) <= 31):
+        return stem.lower(), ""
+    return m["base"].lower(), f'{m["y"]}/{int(m["m"]):02d}/{int(m["d"]):02d}'
+
+
 def session_number(key: str) -> int | None:
     m = re.search(r"(\d+)$", key)
     return int(m.group(1)) if m else None
@@ -96,11 +108,16 @@ def course_info(course_dir: Path) -> dict:
 def is_unfilled_template(path: Path, src: Path, course_title: str) -> bool:
     """True when a Markdown file is still the untouched course template."""
     rel = path.relative_to(src / "courses").parts[1:]
-    tpl = src / "courses" / "_template" / Path(*rel)
-    if not tpl.exists():
+    # Compare with every template file in the same folder: copies are often
+    # renamed (week-01.md -> week-02-1405-09-18.md) before anyone fills them in.
+    folder = src / "courses" / "_template" / Path(*rel).parent
+    if not folder.is_dir():
         return False
-    expected = read(tpl).replace("{{TITLE}}", course_title)
-    return read(path).strip() == expected.strip()
+    text = read(path).strip()
+    return any(
+        text == read(tpl).replace("{{TITLE}}", course_title).strip()
+        for tpl in folder.glob("*.md")
+    )
 
 
 def git_dates(src: Path) -> dict[str, str]:
@@ -179,21 +196,27 @@ def build(src: Path, out: Path) -> dict:
                 item = add_file(f)
                 if not item:
                     continue
-                s = sessions.setdefault(f.stem, {"key": f.stem, "files": {}})
+                key, date = split_stem(f.stem)
+                s = sessions.setdefault(key, {"key": key, "files": {}, "date": ""})
+                s["date"] = s["date"] or date
                 s["files"].setdefault(kind, []).append(item)
 
         d = course_dir / "exam-prep"
         if d.is_dir():
             for f in sorted(d.iterdir()):
                 if f.is_file() and (item := add_file(f)):
-                    item["title"] = item.pop("_title", None) or EXAM_NAMES.get(f.stem.lower(), f.stem)
+                    base, date = split_stem(f.stem)
+                    item["title"] = item.pop("_title", None) or EXAM_NAMES.get(base, base)
+                    item["date"] = date
                     exam.append(item)
 
         d = course_dir / "assignments"
         if d.is_dir():
             for f in sorted(d.iterdir()):
                 if f.is_file() and (item := add_file(f)):
-                    a = assignments.setdefault(f.stem, {"key": f.stem, "files": []})
+                    key, date = split_stem(f.stem)
+                    a = assignments.setdefault(key, {"key": key, "files": [], "date": ""})
+                    a["date"] = a["date"] or date
                     a["files"].append(item)
         assignment_list = []
         for key, a in assignments.items():
@@ -204,7 +227,7 @@ def build(src: Path, out: Path) -> dict:
                 number=num,
                 label=f"تمرین {str(num).translate(PERSIAN_DIGITS)}" if num is not None else key,
                 title=next((i.get("_title") for i in md if i.get("_title")), "") or "",
-                due=next((i.get("due") for i in md if i.get("due")), ""),
+                due=next((i.get("due") for i in md if i.get("due")), "") or a["date"],
                 reviewed=bool(md) and all(i.get("status") == "reviewed" for i in md),
                 updated=max((i["updated"] for i in a["files"]), default=""),
             )

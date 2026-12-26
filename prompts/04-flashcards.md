@@ -2,7 +2,7 @@
 
 # ۰۴ — فلش‌کارت (قابل وارد کردن در Anki)
 
-**خروجی در:** `courses/<درس>/flashcards/week-XX.md`
+**خروجی در:** `courses/<درس>/flashcards/week-XX-YYYY-MM-DD.md`
 
 </div>
 

@@ -2,7 +2,7 @@
 
 # ۰۳ — نمونه سؤال (تستی + تشریحی)
 
-**خروجی در:** `courses/<درس>/quizzes/week-XX.md`
+**خروجی در:** `courses/<درس>/quizzes/week-XX-YYYY-MM-DD.md`
 
 </div>
 

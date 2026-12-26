@@ -33,7 +33,7 @@
 courses/<نام-درس>/
 ├── README.md        ← معرفی درس، استاد، منابع، برنامه‌ی جلسات
 ├── sources.md       ← فهرست منابع (لینک، نه فایل!)
-├── lectures/        ← یادداشت هر جلسه  (week-01.md, week-02.md …)
+├── lectures/        ← یادداشت هر جلسه  (week-01-1405-09-11.md, week-02-1405-09-18.md …)
 ├── briefs/          ← خلاصه‌ی یک‌صفحه‌ای هر جلسه/فصل (md یا pdf)
 ├── podcasts/        ← پادکست Audio Overview از NotebookLM (mp3)
 ├── mindmaps/        ← نقشه‌ی ذهنی تعاملی (html) یا Mermaid (md)

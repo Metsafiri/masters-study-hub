@@ -2,7 +2,7 @@
 
 # ۰۲ — نقشه‌ی ذهنی (Mermaid)
 
-**خروجی در:** `courses/<درس>/mindmaps/week-XX.md`
+**خروجی در:** `courses/<درس>/mindmaps/week-XX-YYYY-MM-DD.md`
 
 گیت‌هاب کدهای Mermaid را خودکار به نمودار تبدیل می‌کند. برای پیش‌نمایش پیش از Commit: [mermaid.live](https://mermaid.live)
 

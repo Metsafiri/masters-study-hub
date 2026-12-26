@@ -2,7 +2,7 @@
 
 # ۰۱ — خلاصه‌ی جلسه (Brief)
 
-**خروجی در:** `courses/<درس>/briefs/week-XX.md`
+**خروجی در:** `courses/<درس>/briefs/week-XX-YYYY-MM-DD.md`
 
 </div>
 

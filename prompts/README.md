@@ -16,7 +16,7 @@
 | Study guide / Briefing doc | خلاصه و راهنمای مطالعه | `briefs/` — ولی پرامپت 01 خروجی ساختاریافته‌تری می‌دهد |
 | Mind map | نقشه‌ی ذهنی تصویری | قابل خروجی متنی نیست ← پرامپت 08 (HTML تعاملی) یا 02 (Mermaid) |
 | Flashcards / Quiz | مرور سریع | `flashcards/` و `quizzes/` |
-| Audio Overview | پادکست مرور در مسیر | دانلود ← `podcasts/week-XX.mp3` (روی سایت پخش می‌شود) |
+| Audio Overview | پادکست مرور در مسیر | دانلود ← `podcasts/week-XX-YYYY-MM-DD.mp3` (روی سایت پخش می‌شود) |
 
 > 💡 در تنظیمات چت NotebookLM زبان خروجی را **فارسی** بگذارید (Settings ← Output language).
 
