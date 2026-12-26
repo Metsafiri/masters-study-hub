@@ -309,7 +309,7 @@ async function renderKind(kind, items) {
     try {
       if (item.type === "pdf") await renderPdf(body, item.path);
       else if (item.type === "html" || item.type === "htm") renderFrame(body, item.path);
-      else if (["png", "jpg", "jpeg", "webp", "svg"].includes(item.type)) body.replaceChildren(h(`<img src="${url(item.path)}" alt="" style="max-width:100%">`));
+      else if (["png", "jpg", "jpeg", "webp", "svg"].includes(item.type)) renderImage(body, item.path);
       else if (kind === "flashcards") await renderFlashcards(body, item.path);
       else await renderMarkdown(body, item.path);
     } catch (err) {
@@ -318,6 +318,35 @@ async function renderKind(kind, items) {
     }
   };
   show(sorted[0]);
+}
+
+// Pictures (e.g. NotebookLM's mind map export) start fitted to the panel and can be
+// zoomed with the buttons or a double-click; the box scrolls when zoomed in.
+function renderImage(body, path) {
+  const steps = [1, 1.5, 2, 3, 4];
+  let i = 0;
+  body.replaceChildren(h(`<div class="zoom-tools" role="group" aria-label="بزرگ‌نمایی">
+      <button type="button" class="btn" data-z="1" aria-label="بزرگ‌تر">＋</button>
+      <button type="button" class="btn" data-z="-1" aria-label="کوچک‌تر">－</button>
+      <button type="button" class="btn" data-z="0">اندازه‌ی صفحه</button>
+      <span class="zoom-level"></span>
+    </div>
+    <div class="zoom-box"><img src="${url(path)}" alt="نقشه‌ی ذهنی"></div>`));
+  const box = body.querySelector(".zoom-box"), img = box.querySelector("img"), level = body.querySelector(".zoom-level");
+  const apply = (keep) => {
+    const cx = keep ? (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth : 0;
+    const cy = keep ? (box.scrollTop + box.clientHeight / 2) / box.scrollHeight : 0;
+    img.style.width = `${steps[i] * 100}%`;
+    level.textContent = i ? `${fa(Math.round(steps[i] * 100))}٪` : "";
+    if (keep) { box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2; box.scrollTop = cy * box.scrollHeight - box.clientHeight / 2; }
+  };
+  body.querySelectorAll("[data-z]").forEach((b) => b.addEventListener("click", () => {
+    const d = Number(b.dataset.z);
+    i = d === 0 ? 0 : Math.min(steps.length - 1, Math.max(0, i + d));
+    apply(true);
+  }));
+  img.addEventListener("dblclick", () => { i = i ? 0 : 2; apply(true); });
+  apply(false);
 }
 
 function renderFrame(body, path) {

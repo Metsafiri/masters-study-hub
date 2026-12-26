@@ -36,7 +36,7 @@ courses/<نام-درس>/
 ├── lectures/        ← یادداشت هر جلسه  (week-01-1405-09-11.md, week-02-1405-09-18.md …)
 ├── briefs/          ← خلاصه‌ی یک‌صفحه‌ای هر جلسه/فصل (md یا pdf)
 ├── podcasts/        ← پادکست Audio Overview از NotebookLM (mp3)
-├── mindmaps/        ← نقشه‌ی ذهنی تعاملی (html) یا Mermaid (md)
+├── mindmaps/        ← نقشه‌ی ذهنی: تصویر NotebookLM (png)، تعاملی (html) یا Mermaid (md)
 ├── quizzes/         ← نمونه سؤال تستی و تشریحی + پاسخ
 ├── flashcards/      ← فلش‌کارت (قابل وارد کردن در Anki)
 ├── assignments/     ← تمرین‌ها با پاسخ کامل (md یا pdf) — پس از مهلت تحویل
