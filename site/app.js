@@ -234,6 +234,7 @@ function aboutPage() {
         <li><b>🧠 نقشه‌ی ذهنی:</b> تصویر کلی ارتباط مفاهیم. در نقشه‌های تعاملی می‌توانید شاخه‌ها را باز و بسته کنید.</li>
         <li><b>❓ نمونه سؤال:</b> اول خودتان جواب دهید، بعد روی «پاسخ» بزنید.</li>
         <li><b>📝 تمرین‌ها:</b> تمرین‌های درس با پاسخ کامل؛ برای یادگیری — تمرین خودتان را با کلمات خودتان بنویسید.</li>
+        <li><b>🧠 نقشه‌ساز:</b> طرح کلی یک نقشه‌ی ذهنی (مثلاً کپی‌شده از NotebookLM) را در <a href="#/mindmap">نقشه‌ساز</a> بچسبانید تا نسخه‌ی تعاملی آن ساخته شود.</li>
         <li><b>🃏 فلش‌کارت:</b> روی کارت بزنید تا برگردد؛ برای Anki هم قابل دانلود است.</li>
       </ul>
       <h2>⚠️ قابل اعتماد است؟</h2>
@@ -247,6 +248,160 @@ function aboutPage() {
       <h2>📄 مجوز</h2>
       <p>محتوای دانشجویان تحت مجوز CC BY-NC-SA 4.0 است: استفاده‌ی آزاد غیرتجاری با ذکر منبع. اسلایدها و کتاب‌های درس اینجا منتشر نمی‌شوند.</p>
     </div>`, "درباره");
+}
+
+// ── mind map maker: outline → interactive Markmap HTML file ─────────────
+const MM_SAMPLE = `# مدیریت موجودی
+## مدل EOQ
+- هزینه‌ی سفارش
+- هزینه‌ی نگهداری
+## نقطه‌ی سفارش مجدد
+- تقاضای روزانه × زمان تحویل
+## طبقه‌بندی ABC
+- اقلام A
+- اقلام B
+- اقلام C`;
+
+// Accepts Markdown headings/lists (e.g. copied by a NotebookLM mind map
+// extension) or plain text indented with tabs or spaces.
+function normalizeOutline(text) {
+  const lines = text.replace(/\r/g, "").replace(/^\uFEFF/, "").replace(/^---\n[\s\S]*?\n---\n/, "")
+    .split("\n").filter((l) => l.trim());
+  if (!lines.length) return "";
+  const isMarkdown = lines.some((l) => /^\s*(#{1,6}\s|[-*+]\s|\d+[.)]\s)/.test(l));
+  if (isMarkdown) return lines.join("\n");
+  // Indented plain text: one top line becomes the title (#), deeper lines nest as "- ".
+  const indents = lines.map((l) => l.match(/^[\t ]*/)[0].replace(/\t/g, "    ").length);
+  const levels = [...new Set(indents)].sort((x, y) => x - y);
+  const singleRoot = indents.filter((x) => x === levels[0]).length === 1 && indents[0] === levels[0];
+  return lines.map((l, i) => {
+    const depth = levels.indexOf(indents[i]);
+    if (singleRoot && i === 0) return `# ${l.trim()}`;
+    return `${"  ".repeat(singleRoot ? depth - 1 : depth)}- ${l.trim()}`;
+  }).join("\n");
+}
+
+function mindmapFile(title, outline, expand) {
+  const safe = outline.replace(/<\/script/gi, "<\\/script");
+  return `<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title || "نقشه‌ی ذهنی")}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  .markmap { height: 100vh; }
+  .markmap > svg { width: 100%; height: 100%; font-family: Vazirmatn, Tahoma, sans-serif; }
+</style>
+<script>window.markmap = { autoLoader: { toolbar: true } };<\/script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"><\/script>
+</head>
+<body>
+<div class="markmap">
+<script type="text/template">
+---
+markmap:
+  colorFreezeLevel: 2
+  initialExpandLevel: ${expand}
+---
+${safe}
+<\/script>
+</div>
+</body>
+</html>
+`;
+}
+
+function mindmapMakerPage() {
+  const repo = DATA.repo;
+  const courseOptions = DATA.courses.map((c) => `<option value="${c.slug}">${esc(c.title)}</option>`).join("");
+  setPage(`
+    <nav class="crumbs"><a href="#/">درس‌ها</a> / نقشه‌ساز</nav>
+    <div class="page-head"><div>
+      <h1>🧠 ساخت نقشه‌ی ذهنی تعاملی</h1>
+      <p class="sub">طرح کلی (outline) را بچسبانید، پیش‌نمایش را ببینید و فایل HTML را با نام درست دانلود کنید.</p>
+    </div></div>
+    <div class="maker">
+      <section class="panel maker-form">
+        <label class="field"><span>۱. طرح کلی نقشه</span>
+          <textarea id="mm-text" rows="14" spellcheck="false" dir="auto" placeholder="${esc(MM_SAMPLE)}"></textarea>
+          <small>از افزونه‌ی NotebookLM (مثل Copy All در Xmind)، از پاسخ AI، یا متنی که با Tab تورفتگی دارد. تیتر # = موضوع اصلی؛ ## و «- » = شاخه‌ها.</small>
+        </label>
+        <div class="field-row">
+          <label class="field"><span>۲. درس</span><select id="mm-course">${courseOptions}</select></label>
+          <label class="field small"><span>شماره‌ی جلسه</span><input id="mm-week" type="number" min="1" max="40" value="1" inputmode="numeric"></label>
+          <label class="field"><span>تاریخ کلاس</span><input id="mm-date" placeholder="1405-09-25" dir="ltr" inputmode="numeric"></label>
+        </div>
+        <label class="field"><span>باز بودن شاخه‌ها در شروع</span>
+          <select id="mm-expand"><option value="1">فقط موضوع اصلی</option><option value="2" selected>تا سطح ۲</option><option value="3">تا سطح ۳</option><option value="-1">همه</option></select>
+        </label>
+        <p class="filename">نام فایل: <code id="mm-name" dir="ltr"></code> <span id="mm-warn" class="warn"></span></p>
+        <div class="row">
+          <button type="button" class="btn primary" id="mm-download">⬇️ دانلود فایل HTML</button>
+          <button type="button" class="btn" id="mm-copy">📋 کپی کد</button>
+          <button type="button" class="btn" id="mm-sample">نمونه</button>
+        </div>
+        ${repo ? `<p class="step3">۳. فایل دانلودشده را در پوشه‌ی mindmaps درس آپلود کنید:
+          <a class="btn" id="mm-upload" target="_blank" rel="noopener">↗ صفحه‌ی آپلود گیت‌هاب</a></p>` : ""}
+      </section>
+      <section class="panel maker-preview">
+        <div class="panel-tools"><span>پیش‌نمایش</span><span id="mm-count"></span></div>
+        <iframe id="mm-frame" class="mindmap-frame" sandbox="allow-scripts allow-same-origin" title="پیش‌نمایش نقشه‌ی ذهنی"></iframe>
+      </section>
+    </div>`, "نقشه‌ساز");
+
+  const $ = (id) => document.getElementById(id);
+  const saved = JSON.parse(localStorage.getItem("mm-draft") || "{}");
+  if (saved.text) $("mm-text").value = saved.text;
+  if (saved.course) $("mm-course").value = saved.course;
+  if (saved.date) $("mm-date").value = saved.date;
+
+  const state = () => {
+    const outline = normalizeOutline($("mm-text").value || "");
+    const week = String(Math.max(1, Number($("mm-week").value) || 1)).padStart(2, "0");
+    const raw = $("mm-date").value.trim().replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[\/\s.]/g, "-");
+    const m0 = raw.match(/^(1[34]\d\d)-(\d{1,2})-(\d{1,2})$/);
+    const m = m0 && +m0[2] >= 1 && +m0[2] <= 12 && +m0[3] >= 1 && +m0[3] <= 31 ? m0 : null;
+    const date = m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : "";
+    const title = (outline.match(/^#\s+(.+)$/m) || outline.match(/^\s*[-*+]\s+(.+)$/m) || [, "نقشه‌ی ذهنی"])[1].trim();
+    return { outline, title, name: `week-${week}${date ? "-" + date : ""}.html`, badDate: raw && !m, course: $("mm-course").value };
+  };
+
+  let timer;
+  const update = (now) => {
+    const s = state();
+    $("mm-name").textContent = s.name;
+    $("mm-warn").textContent = s.badDate ? "تاریخ را به شکل 1405-09-25 بنویسید" : "";
+    $("mm-count").textContent = s.outline ? `${fa(s.outline.split("\n").length)} گره` : "";
+    if ($("mm-upload")) $("mm-upload").href = `${repo}/upload/main/courses/${s.course}/mindmaps`;
+    localStorage.setItem("mm-draft", JSON.stringify({ text: $("mm-text").value, course: s.course, date: $("mm-date").value }));
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      $("mm-frame").srcdoc = s.outline ? mindmapFile(s.title, s.outline, $("mm-expand").value)
+        : `<p style="font-family:Tahoma;color:#888;text-align:center;margin-top:40px" dir="rtl">طرح کلی را در کادر بچسبانید…</p>`;
+    }, now === true ? 0 : 500);
+  };
+  ["mm-text", "mm-week", "mm-date", "mm-course", "mm-expand"].forEach((id) => $(id).addEventListener("input", update));
+  $("mm-sample").addEventListener("click", () => { $("mm-text").value = MM_SAMPLE; update(true); });
+  $("mm-download").addEventListener("click", () => {
+    const s = state();
+    if (!s.outline) return $("mm-text").focus();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([mindmapFile(s.title, s.outline, $("mm-expand").value)], { type: "text/html;charset=utf-8" }));
+    a.download = s.name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("mm-copy").addEventListener("click", async () => {
+    const s = state();
+    if (!s.outline) return $("mm-text").focus();
+    await navigator.clipboard.writeText(mindmapFile(s.title, s.outline, $("mm-expand").value));
+    $("mm-copy").textContent = "✓ کپی شد";
+    setTimeout(() => { $("mm-copy").textContent = "📋 کپی کد"; }, 1500);
+  });
+  update(true);
 }
 
 function notFound() {
@@ -459,6 +614,7 @@ function route() {
   if (parts[0] === "c" && parts[2] === "hw") return assignmentPage(parts[1], parts[3]);
   if (parts[0] === "c" && parts[1]) return coursePage(parts[1]);
   if (parts[0] === "about") return aboutPage();
+  if (parts[0] === "mindmap") return mindmapMakerPage();
   return homePage();
 }
 
