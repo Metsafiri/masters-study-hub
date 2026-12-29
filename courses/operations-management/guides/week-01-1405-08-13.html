@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای مطالعه — مدیریت عملیات، جلسه ۱</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  :root { --bg: #F7F5F0; --ink: #1F2A44; --muted: #6B7489; --accent: #C8772E; --line: #E4E0D6; --card: #fff; --ok: #1F883D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9; font-size: 17px; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 26px; }
+  header small { color: var(--muted); display: block; }
+  h1 { font-size: 1.75rem; margin: .2em 0; line-height: 1.5; }
+  h2 { font-size: 1.3rem; margin: 2.2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--accent); margin-left: .35em; }
+  h3 { font-size: 1.08rem; margin: 1.4em 0 .3em; }
+  a { color: #2457A6; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: system-ui, sans-serif; font-size: .92em; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 14px 0; }
+  .lead { font-size: 1.05rem; }
+  .toc ol { margin: 0; padding-right: 1.3em; list-style: persian; }
+  .key { background: #FFF6EC; border-right: 5px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .ai { background: #EEF2FA; border-right: 5px solid #5B7BC0; border-radius: 10px; padding: 10px 16px; margin: 14px 0; font-size: .94rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 12px; text-align: right; vertical-align: top; }
+  th { background: #EFEBE2; }
+  .topics { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .topics li { counter-increment: t; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 14px; position: relative; padding-right: 54px; }
+  .topics li::before { content: counter(t, persian); position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .9rem; font-weight: 700; }
+  .topics b { display: block; }
+  .topics span.d { color: var(--muted); font-size: .93rem; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 12px 0; }
+  .chain span { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+  .chain i { color: var(--accent); font-style: normal; font-weight: 700; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details summary::marker { color: var(--accent); }
+  details[open] summary { margin-bottom: 6px; }
+  details .ans { color: var(--ok); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li::before { content: "☐ "; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 560px) { body { font-size: 16px; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <small>مدیریت عملیات <span class="en">(Production &amp; Operations Management)</span> · جلسه ۱ · ۱۴۰۵/۰۸/۱۳</small>
+  <h1>📘 راهنمای مطالعه‌ی جلسه‌ی اول: آشنایی با درس</h1>
+</header>
+
+<p class="lead">جلسه‌ی اول <b>جلسه‌ی معارفه</b> بود و هنوز درس اصلی شروع نشد. در این جلسه کتاب مرجع، سرفصل‌ها، روش نمره‌دهی و تاریخ امتحان پایان‌ترم معرفی شد. این صفحه همه‌ی آن را یک‌جا دارد، به‌اضافه‌ی یک پیش‌نگاه کوتاه به سرفصل‌ها تا از جلسه‌ی بعد آماده باشید.</p>
+
+<nav class="card toc" aria-label="فهرست مطالب">
+  <b>فهرست مطالب</b>
+  <ol>
+    <li><a href="#facts">درس در یک نگاه</a></li>
+    <li><a href="#book">کتاب مرجع</a></li>
+    <li><a href="#grading">نمره‌دهی و امتحان</a></li>
+    <li><a href="#topics">سرفصل‌های درس</a></li>
+    <li><a href="#scm">زنجیره‌ی تأمین: اولین اشاره</a></li>
+    <li><a href="#tips">چطور در این درس موفق شویم</a></li>
+    <li><a href="#mistakes">اشتباه‌های رایج</a></li>
+    <li><a href="#quiz">خودآزمایی</a></li>
+    <li><a href="#summary">جمع‌بندی</a></li>
+  </ol>
+</nav>
+
+<h2 id="facts"><span class="n">۱</span>درس در یک نگاه</h2>
+<table>
+  <tr><th>درس</th><td>مدیریت تولید و عملیات <span class="en">(Operations Management)</span></td></tr>
+  <tr><th>واحد</th><td>۳ واحد</td></tr>
+  <tr><th>شکل کلاس</th><td>آنلاین؛ با سرعت بیشتر از کلاس‌های دیگر، چون ثبت‌نام این گروه حدود یک ماه و نیم دیرتر بود</td></tr>
+  <tr><th>میان‌ترم</th><td><b>ندارد</b></td></tr>
+  <tr><th>پایان‌ترم</th><td>۲۰ نمره، <b>حضوری در دانشگاه</b></td></tr>
+  <tr><th>تاریخ امتحان</th><td><b>دوشنبه ۵ بهمن، ساعت ۸ تا ۱۰ صبح</b></td></tr>
+  <tr><th>پروژه</th><td>فعلاً برنامه‌ای نیست</td></tr>
+  <tr><th>حضور استاد در دانشگاه</th><td>شنبه‌ها و دوشنبه‌ها (برای مشاوره‌ی حضوری)</td></tr>
+  <tr><th>ارتباط با کلاس</th><td>گروه کلاس در پیام‌رسان <b>بله</b>، با مدیریت نماینده‌ی کلاس</td></tr>
+</table>
+
+<div class="key">⏰ <b>تاریخ را همین حالا یادداشت کنید:</b> پایان‌ترم دوشنبه ۵ بهمن، ۸ تا ۱۰ صبح، حضوری.</div>
+
+<h2 id="book"><span class="n">۲</span>کتاب مرجع</h2>
+<div class="card">
+  <b class="en" style="font-size:1.05rem;color:var(--ink)">Operations Management</b><br>
+  نویسندگان: <b>جی هایزر</b> <span class="en">(Jay Heizer)</span>، <b>بری رندر</b> <span class="en">(Barry Render)</span> و <b>چاک مانسون</b> <span class="en">(Chuck Munson)</span>
+</div>
+<ul>
+  <li>این کتاب مرجع <b>زبان اصلی</b> درس است. کتاب‌های فارسی مدیریت تولید و عملیات زیادند، ولی از کیفیت ترجمه‌ها اطلاع دقیقی داده نشد.</li>
+  <li><b>خرید کتاب اختیاری است.</b> امتحان دقیقاً بر اساس مطالبی است که سر کلاس تدریس می‌شود.</li>
+  <li>قرار است از جلسه‌های بعد، فایل‌ها و اسلایدها <b>پیش از کلاس</b> در اختیار دانشجوها قرار بگیرد، و فایل صوتی جلسه‌ها هم در پورتال گذاشته شود.</li>
+</ul>
+
+<h2 id="grading"><span class="n">۳</span>نمره‌دهی و امتحان</h2>
+<p>نمره‌ی نهایی = نمره‌ی برگه‌ی پایان‌ترم + نمره‌های مثبت (مازاد).</p>
+<table>
+  <tr><th>بخش</th><th>نمره</th><th>توضیح</th></tr>
+  <tr><td>امتحان پایان‌ترم</td><td>۲۰</td><td>تستی، تشریحی، یا ترکیب هر دو</td></tr>
+  <tr><td>پاسخ درست به سؤال سر کلاس</td><td>+۰٫۲۵ برای هر پاسخ</td><td>مازاد بر ۲۰ نمره</td></tr>
+  <tr><td>حضور کامل در همه‌ی جلسه‌ها</td><td>+۲ تا ۳</td><td>مازاد بر ۲۰ نمره</td></tr>
+</table>
+<p>حضور و غیاب و نمره‌های مثبت را نماینده‌ی کلاس در یک فایل اکسل ثبت می‌کند.</p>
+<div class="key">💡 <b>یعنی:</b> با حضور منظم و جواب دادن به سؤال‌ها، می‌شود پیش از امتحان چند نمره‌ی مثبت جمع کرد. به گفته‌ی استاد، نمره‌ی ۲۰ در این درس کم نیست.</div>
+
+<h2 id="topics"><span class="n">۴</span>سرفصل‌های درس</h2>
+<p>استاد گفت درس حدود ۱۳ تا ۱۴ عنوان دارد؛ این ۱۲ سرفصل اصلی نام برده شد:</p>
+<div class="ai">🤖 توضیح کوتاه زیر هر سرفصل را هوش مصنوعی برای پیش‌نگاه نوشته و <b>در کلاس گفته نشده است</b>. ملاک امتحان، تدریس کلاس است.</div>
+<ol class="topics">
+  <li><b>راهبرد عملیات و رقابت‌پذیری <span class="en">(Operations Strategy &amp; Competitiveness)</span></b><span class="d">چطور تولید و عملیات به برتری سازمان در برابر رقبا کمک می‌کند: قیمت، کیفیت، سرعت، تنوع.</span></li>
+  <li><b>طراحی کالا و خدمات <span class="en">(Product &amp; Service Design)</span></b><span class="d">از ایده تا محصول یا خدمت آماده‌ی عرضه.</span></li>
+  <li><b>مدیریت کیفیت <span class="en">(Quality Management)</span></b><span class="d">تعریف کیفیت، هزینه‌های آن و ابزارهای کنترل و بهبود.</span></li>
+  <li><b>راهبرد فرایند و ظرفیت <span class="en">(Process Strategy &amp; Capacity)</span></b><span class="d">انتخاب نوع فرایند تولید و اینکه سیستم چقدر توان تولید داشته باشد.</span></li>
+  <li><b>مکان‌یابی و استقرار تسهیلات <span class="en">(Location &amp; Layout)</span></b><span class="d">کارخانه یا شعبه کجا باشد و فضای داخل آن چطور چیده شود.</span></li>
+  <li><b>طراحی شغل و منابع انسانی <span class="en">(Job Design &amp; HR)</span></b><span class="d">تقسیم کار، شرایط کار و استانداردهای زمانی.</span></li>
+  <li><b>مدیریت زنجیره‌ی تأمین <span class="en">(Supply Chain Management)</span></b><span class="d">هماهنگی همه‌ی حلقه‌ها از تأمین‌کننده تا مصرف‌کننده.</span></li>
+  <li><b>پیش‌بینی تقاضا <span class="en">(Demand Forecasting)</span></b><span class="d">تخمین فروش آینده با روش‌های کیفی و کمّی.</span></li>
+  <li><b>برنامه‌ریزی تجمیعی و زمان‌بندی <span class="en">(Aggregate Planning &amp; Scheduling)</span></b><span class="d">برنامه‌ی میان‌مدت تولید و نیروی کار، و ترتیب انجام کارها.</span></li>
+  <li><b>برنامه‌ریزی مواد و منابع <span class="en">(MRP)</span></b><span class="d">چه مواد و قطعه‌هایی، چه مقدار و چه زمانی لازم است.</span></li>
+  <li><b>تولید ناب <span class="en">(Lean Production)</span></b><span class="d">حذف اتلاف و تولید به‌اندازه و به‌موقع.</span></li>
+  <li><b>نگهداری و قابلیت اطمینان <span class="en">(Maintenance &amp; Reliability)</span></b><span class="d">سالم نگه داشتن تجهیزات و کم کردن خرابی.</span></li>
+</ol>
+
+<h2 id="scm"><span class="n">۵</span>زنجیره‌ی تأمین: اولین اشاره</h2>
+<p>گرایش بیشتر دانشجوهای کلاس <b>مدیریت زنجیره‌ی تأمین <span class="en">(SCM)</span></b> است؛ استاد آن را یکی از جذاب‌ترین و پرکاربردترین موضوع‌ها برای پژوهش و مقاله در ارشد دانست. همچنین گفت حدود ۹۰٪ مباحث مدیریت عملیات بین مدیریت صنعتی، مهندسی صنایع و MBA مشترک است.</p>
+<h3>مدل عمومی زنجیره‌ی تأمین</h3>
+<div class="chain" aria-label="مدل عمومی زنجیره‌ی تأمین">
+  <span>تأمین‌کننده</span><i>←</i><span>تولیدکننده</span><i>←</i><span>توزیع‌کننده</span><i>←</i><span>عمده‌فروش</span><i>←</i><span>خرده‌فروش</span><i>←</i><span>مصرف‌کننده</span>
+</div>
+<p>مدل دیگری که نام برده شد: <b>زنجیره‌ی تأمین سبز</b> <span class="en">(Green Supply Chain)</span>.</p>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): زنجیره‌ی تأمین سبز همان زنجیره است با توجه به اثر محیط‌زیستی در هر حلقه، مثلاً بازیافت و برگشت کالا.</div>
+
+<h2 id="tips"><span class="n">۶</span>چطور در این درس موفق شویم</h2>
+<p>توصیه‌های خود استاد در جلسه‌ی اول:</p>
+<ul>
+  <li><b>سر کلاس آنلاین حاضر باشید</b>؛ یادگیری در کلاس اثر بسیار بهتری دارد، و حضور کامل نمره‌ی مثبت دارد.</li>
+  <li><b>خوب گوش کنید و نُت بردارید</b>؛ امتحان بر اساس مطالب کلاس است.</li>
+  <li>به سؤال‌های کلاس جواب بدهید؛ هر پاسخ درست ۰٫۲۵ نمره‌ی مثبت.</li>
+  <li>سرعت کلاس بالاست؛ پیش از هر جلسه فایل و اسلاید آن را (وقتی داده شد) مرور کنید.</li>
+</ul>
+
+<h2 id="mistakes"><span class="n">۷</span>اشتباه‌های رایج</h2>
+<ul>
+  <li><b>«میان‌ترم داریم.»</b> نه؛ کل نمره‌ی برگه در پایان‌ترم است.</li>
+  <li><b>«امتحان آنلاین است چون کلاس آنلاین است.»</b> نه؛ پایان‌ترم <b>حضوری در دانشگاه</b> است.</li>
+  <li><b>«بدون خرید کتاب نمی‌شود امتحان داد.»</b> خرید کتاب اختیاری است؛ امتحان از مطالب کلاس است.</li>
+  <li><b>«نمره‌های مثبت جای نمره‌ی امتحان را می‌گیرند.»</b> نه؛ آن‌ها <b>مازاد</b> بر ۲۰ نمره‌ی برگه‌اند.</li>
+</ul>
+
+<h2 id="quiz"><span class="n">۸</span>خودآزمایی</h2>
+<details><summary>۱. کتاب مرجع درس چیست و نویسندگانش چه کسانی‌اند؟</summary>
+  <p class="ans"><span class="en">Operations Management</span> نوشته‌ی جی هایزر، بری رندر و چاک مانسون <span class="en">(Heizer, Render, Munson)</span>.</p></details>
+<details><summary>۲. امتحان پایان‌ترم کی و چطور برگزار می‌شود؟</summary>
+  <p class="ans">دوشنبه ۵ بهمن، ساعت ۸ تا ۱۰ صبح، حضوری در دانشگاه؛ ۲۰ نمره؛ تستی، تشریحی یا ترکیبی.</p></details>
+<details><summary>۳. اگر در طول ترم به ۸ سؤال کلاس جواب درست بدهید، چند نمره‌ی مثبت می‌گیرید؟</summary>
+  <p class="ans">۸ × ۰٫۲۵ = ۲ نمره، مازاد بر نمره‌ی امتحان.</p></details>
+<details><summary>۴. حضور کامل در همه‌ی جلسه‌ها چه امتیازی دارد؟</summary>
+  <p class="ans">۲ تا ۳ نمره‌ی مثبت.</p></details>
+<details><summary>۵. آیا درس میان‌ترم یا پروژه دارد؟</summary>
+  <p class="ans">میان‌ترم ندارد؛ برای پروژه هم فعلاً برنامه‌ای نیست.</p></details>
+<details><summary>۶. حلقه‌های مدل عمومی زنجیره‌ی تأمین را به ترتیب نام ببرید.</summary>
+  <p class="ans">تأمین‌کننده ← تولیدکننده ← توزیع‌کننده ← عمده‌فروش ← خرده‌فروش ← مصرف‌کننده.</p></details>
+<details><summary>۷. سه سرفصل از سرفصل‌های برنامه‌ریزی درس را نام ببرید.</summary>
+  <p class="ans">مثلاً: پیش‌بینی تقاضا، برنامه‌ریزی تجمیعی و زمان‌بندی، برنامه‌ریزی مواد و منابع (MRP).</p></details>
+<details><summary>۸. استاد چه روزهایی برای مشاوره‌ی حضوری در دانشگاه است؟</summary>
+  <p class="ans">شنبه‌ها و دوشنبه‌ها.</p></details>
+
+<h2 id="summary"><span class="n">۹</span>جمع‌بندی</h2>
+<div class="card">
+  <p>جلسه‌ی اول فقط برای آشنایی بود و تدریس از جلسه‌ی دوم شروع می‌شود. کتاب مرجع، <span class="en">Operations Management</span> هایزر، رندر و مانسون است، ولی امتحان از مطالب کلاس است. درس حدود ۱۳ تا ۱۴ سرفصل دارد، از راهبرد عملیات تا نگهداری و قابلیت اطمینان. میان‌ترم نداریم؛ پایان‌ترم ۲۰ نمره‌ای، حضوری، دوشنبه ۵ بهمن ساعت ۸ تا ۱۰ است. حضور کامل و پاسخ به سؤال‌های کلاس نمره‌ی مثبت دارد.</p>
+</div>
+
+<h3>کارهای این هفته</h3>
+<ul class="check">
+  <li>تاریخ پایان‌ترم را در تقویم بگذارید.</li>
+  <li>عضو گروه کلاس در «بله» شوید.</li>
+  <li>نسخه‌ی الکترونیکی یا چاپی کتاب مرجع را پیدا کنید (اختیاری).</li>
+  <li>سرفصل‌ها را یک بار بخوانید تا جلسه‌ی بعد آشنا باشند.</li>
+</ul>
+
+<footer>ساخته‌شده با کمک هوش مصنوعی از متن جلسه‌ی ۱ · بخش‌های «🤖 پیش‌نگاه» در کلاس گفته نشده‌اند · مخزن مطالعه‌ی ارشد</footer>
+</main>
+</body>
+</html>
