@@ -33,6 +33,7 @@ jobs:
             limit=$max_bytes
             case "$f" in
               courses/*/podcasts/*) limit=$((40 * 1024 * 1024)) ;;   # podcasts: 40 MB
+              courses/*/guides/*) limit=$((10 * 1024 * 1024)) ;;     # HTML learning guides: 10 MB
               courses/*/briefs/*.pdf|courses/*/briefs/*.PDF|courses/*/exam-prep/*.pdf|courses/*/exam-prep/*.PDF|courses/*/assignments/*.pdf|courses/*/assignments/*.PDF) limit=$((10 * 1024 * 1024)) ;;   # PDFs: 10 MB
             esac
             if [ "$size" -gt "$limit" ]; then
@@ -56,7 +57,7 @@ jobs:
               echo "$bad_type" | sed 's/^/- `/; s/$/`/'
             fi
             if [ -n "$too_big" ]; then
-              echo "### Too large (podcasts 40 MB, PDFs 10 MB, other files 5 MB)"
+              echo "### Too large (podcasts 40 MB, PDFs and guides 10 MB, other files 5 MB)"
               echo "$too_big" | sed 's/^/- /'
             fi
           } >> "$GITHUB_STEP_SUMMARY"

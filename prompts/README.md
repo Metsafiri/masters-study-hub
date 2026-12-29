@@ -13,7 +13,7 @@
 
 | ابزار | کاربرد | کجا ذخیره کنیم |
 |-------|--------|----------------|
-| Study guide / Briefing doc | خلاصه و راهنمای مطالعه | `briefs/` — ولی پرامپت 01 خروجی ساختاریافته‌تری می‌دهد |
+| Study guide / Briefing doc | خلاصه و راهنمای مطالعه | `briefs/` — ولی پرامپت 01 خروجی ساختاریافته‌تری می‌دهد. برای راهنمای **تعاملی** (HTML): پرامپت 10 ← `guides/` |
 | Mind map | نقشه‌ی ذهنی تصویری | دانلود PNG ← `mindmaps/week-XX-YYYY-MM-DD.png` (روی سایت با بزرگ‌نمایی). برای نسخه‌ی تعاملی: پرامپت 08 (HTML) یا 02 (Mermaid) |
 | Flashcards / Quiz | مرور سریع | `flashcards/` و `quizzes/` |
 | Audio Overview | پادکست مرور در مسیر | دانلود ← `podcasts/week-XX-YYYY-MM-DD.mp3` (روی سایت پخش می‌شود) |

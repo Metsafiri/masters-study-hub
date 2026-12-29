@@ -36,6 +36,7 @@ courses/<نام-درس>/
 ├── lectures/        ← یادداشت هر جلسه  (week-01-1405-09-11.md, week-02-1405-09-18.md …)
 ├── briefs/          ← خلاصه‌ی یک‌صفحه‌ای هر جلسه/فصل (md یا pdf)
 ├── podcasts/        ← پادکست Audio Overview از NotebookLM (mp3)
+├── guides/          ← راهنمای مطالعه‌ی تعاملی هر جلسه (html)
 ├── mindmaps/        ← نقشه‌ی ذهنی: تصویر NotebookLM (png)، تعاملی (html) یا Mermaid (md)
 ├── quizzes/         ← نمونه سؤال تستی و تشریحی + پاسخ
 ├── flashcards/      ← فلش‌کارت (قابل وارد کردن در Anki)
@@ -71,6 +72,7 @@ flowchart LR
 | یادداشت از متن/فیلم جلسه | [prompts/07-lecture-notes.md](prompts/07-lecture-notes.md) |
 | نقشه‌ی ذهنی تعاملی (HTML) | [prompts/08-html-mindmap.md](prompts/08-html-mindmap.md) |
 | حل تمرین با پاسخ تشریحی | [prompts/09-assignment.md](prompts/09-assignment.md) |
+| راهنمای مطالعه‌ی تعاملی (HTML) | [prompts/10-html-guide.md](prompts/10-html-guide.md) |
 
 ## ⚠️ قانون کپی‌رایت (مهم!)
 

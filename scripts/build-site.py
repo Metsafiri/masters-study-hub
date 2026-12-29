@@ -20,6 +20,7 @@ from pathlib import Path
 
 FOLDERS = {
     "briefs": "brief",
+    "guides": "guide",
     "podcasts": "podcast",
     "mindmaps": "mindmap",
     "quizzes": "quiz",

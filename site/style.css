@@ -171,6 +171,7 @@ h1, h2, h3 { line-height: 1.4; margin: 0 0 .4em; }
 
 /* ── Mind map frame ── */
 .mindmap-frame { width: 100%; height: min(75vh, 720px); border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.guide-frame { height: 85vh; min-height: 520px; }
 
 /* ── Markdown content ── */
 .md { overflow-wrap: anywhere; }

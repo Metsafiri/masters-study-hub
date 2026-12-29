@@ -11,13 +11,14 @@ const CDN = {
 
 const KINDS = {
   brief: { label: "خلاصه", icon: "📄" },
+  guide: { label: "راهنمای مطالعه", icon: "📘" },
   podcast: { label: "پادکست", icon: "🎧" },
   mindmap: { label: "نقشه‌ی ذهنی", icon: "🧠" },
   quiz: { label: "نمونه سؤال", icon: "❓" },
   flashcards: { label: "فلش‌کارت", icon: "🃏" },
   lecture: { label: "یادداشت جلسه", icon: "📝" },
 };
-const TAB_ORDER = ["brief", "mindmap", "quiz", "flashcards", "lecture"];
+const TAB_ORDER = ["brief", "guide", "mindmap", "quiz", "flashcards", "lecture"];
 const COURSE_ICONS = ["🧭", "⚖️", "🏛️", "⚙️", "📈", "📊", "💡", "🌐"];
 
 const main = document.getElementById("main");
@@ -66,7 +67,7 @@ function homePage() {
 
   const cards = DATA.courses.map((c, i) => {
     const n = c.sessions.length;
-    const chips = ["podcast", "brief", "mindmap", "quiz", "flashcards"].map((k) =>
+    const chips = ["podcast", "brief", "guide", "mindmap", "quiz", "flashcards"].map((k) =>
       `<li class="chip ${c.counts[k] ? "on" : ""}">${KINDS[k].icon} ${fa(c.counts[k] || 0)} ${KINDS[k].label}</li>`).join("")
       + `<li class="chip ${c.assignments?.length ? "on" : ""}">📝 ${fa(c.assignments?.length || 0)} تمرین</li>`;
     return `<a class="card" href="#/c/${c.slug}">
@@ -89,6 +90,7 @@ function homePage() {
         <li><b>${fa(DATA.courses.length)}</b> درس</li>
         <li><b>${fa(all.length)}</b> جلسه</li>
         <li>🎧 <b>${fa(count("podcast"))}</b> پادکست</li>
+        <li>📘 <b>${fa(count("guide"))}</b> راهنمای مطالعه</li>
         <li>🧠 <b>${fa(count("mindmap"))}</b> نقشه‌ی ذهنی</li>
         <li>❓ <b>${fa(count("quiz"))}</b> آزمون</li>
         <li>📝 <b>${fa(DATA.courses.reduce((n, c) => n + (c.assignments?.length || 0), 0))}</b> تمرین حل‌شده</li>
@@ -99,7 +101,7 @@ function homePage() {
 }
 
 function sessionRow(c, s, prefix) {
-  const icons = ["podcast", "brief", "mindmap", "quiz", "flashcards"].map((k) =>
+  const icons = ["podcast", "brief", "guide", "mindmap", "quiz", "flashcards"].map((k) =>
     `<span class="${s.files[k] ? "on" : ""}" title="${KINDS[k].label}">${KINDS[k].icon}</span>`).join("");
   const label = prefix ? `${esc(prefix)} · ${esc(s.label)}` : esc(s.label);
   return `<li><a class="session" href="#/c/${c.slug}/s/${encodeURIComponent(s.key)}">
@@ -450,7 +452,7 @@ async function renderKind(kind, items) {
   const panel = document.getElementById("panel");
   if (!panel || !items?.length) return;
   // Prefer PDF for briefs and HTML for mind maps; other versions are offered as a switch.
-  const pref = { brief: ["pdf", "md"], assignment: ["md", "pdf"], mindmap: ["html", "htm", "md", "png", "jpg", "jpeg", "webp", "svg"] }[kind] || [];
+  const pref = { brief: ["pdf", "md"], assignment: ["md", "pdf"], mindmap: ["html", "htm", "md", "png", "jpg", "jpeg", "webp", "svg"], guide: ["html", "htm", "md"] }[kind] || [];
   const sorted = [...items].sort((a, b) => (pref.indexOf(a.type) + 99) % 99 - (pref.indexOf(b.type) + 99) % 99);
   const names = { pdf: "PDF", md: "متن", html: "تعاملی", htm: "تعاملی", png: "تصویر", jpg: "تصویر", jpeg: "تصویر", webp: "تصویر", svg: "تصویر" };
 
@@ -463,7 +465,7 @@ async function renderKind(kind, items) {
     const body = panel.querySelector("#body");
     try {
       if (item.type === "pdf") await renderPdf(body, item.path);
-      else if (item.type === "html" || item.type === "htm") renderFrame(body, item.path);
+      else if (item.type === "html" || item.type === "htm") renderFrame(body, item.path, kind);
       else if (["png", "jpg", "jpeg", "webp", "svg"].includes(item.type)) renderImage(body, item.path);
       else if (kind === "flashcards") await renderFlashcards(body, item.path);
       else await renderMarkdown(body, item.path);
@@ -504,11 +506,13 @@ function renderImage(body, path) {
   apply(false);
 }
 
-function renderFrame(body, path) {
+function renderFrame(body, path, kind) {
   // Mind-map pages (e.g. Markmap) need their own origin to start, so the sandbox keeps
   // allow-same-origin. The site holds no sign-ins or private data; it only blocks
   // forms, top-level navigation and downloads from contributor HTML.
-  body.replaceChildren(h(`<iframe class="mindmap-frame" src="${url(path)}" sandbox="allow-scripts allow-same-origin allow-popups" title="نقشه‌ی ذهنی"></iframe>`));
+  // Learning guides are long pages, so they get a taller frame.
+  const cls = kind === "guide" ? "mindmap-frame guide-frame" : "mindmap-frame";
+  body.replaceChildren(h(`<iframe class="${cls}" src="${url(path)}" sandbox="allow-scripts allow-same-origin allow-popups" title="${KINDS[kind]?.label || "صفحه"}"></iframe>`));
 }
 
 async function renderPdf(body, path) {
