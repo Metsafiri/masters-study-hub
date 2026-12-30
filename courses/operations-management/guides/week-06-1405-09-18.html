@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای مطالعه — مدیریت عملیات، جلسه ۶</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  :root { --bg: #F7F5F0; --ink: #1F2A44; --muted: #6B7489; --accent: #C8772E; --line: #E4E0D6; --card: #fff; --ok: #1F883D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9; font-size: 17px; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 26px; }
+  header small { color: var(--muted); display: block; }
+  h1 { font-size: 1.75rem; margin: .2em 0; line-height: 1.5; }
+  h2 { font-size: 1.3rem; margin: 2.2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--accent); margin-left: .35em; }
+  h3 { font-size: 1.08rem; margin: 1.4em 0 .3em; }
+  a { color: #2457A6; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: system-ui, sans-serif; font-size: .92em; color: var(--muted); }
+  .formula { direction: ltr; unicode-bidi: isolate; display: block; text-align: center; font-family: system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; margin: 10px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 14px 0; }
+  .lead { font-size: 1.05rem; }
+  .toc ol { margin: 0; padding-right: 1.3em; list-style: persian; }
+  .key { background: #FFF6EC; border-right: 5px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .warn { background: #FDEDEC; border-right: 5px solid #B3261E; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .ai { background: #EEF2FA; border-right: 5px solid #5B7BC0; border-radius: 10px; padding: 10px 16px; margin: 14px 0; font-size: .94rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 12px; text-align: right; vertical-align: top; }
+  th { background: #EFEBE2; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 12px 0; }
+  .chain span { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+  .chain i { color: var(--accent); font-style: normal; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .grid2 .card { margin: 0; }
+  .grid2 .card > b:first-child { display: block; color: var(--accent); }
+  svg text { font-family: Vazirmatn, Tahoma, sans-serif; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details summary::marker { color: var(--accent); }
+  details[open] summary { margin-bottom: 6px; }
+  details .ans { color: var(--ok); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li::before { content: "☐ "; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 560px) { body { font-size: 16px; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <small>مدیریت عملیات <span class="en">(Production &amp; Operations Management)</span> · جلسه ۶ · ۱۴۰۵/۰۹/۱۸</small>
+  <h1>📘 راهنمای مطالعه‌ی جلسه‌ی ششم: چیدمان، زمان‌بندی و مدیریت موجودی</h1>
+</header>
+
+<p class="lead">این جلسه با مرور تحلیل هزینه و حجم و نمودار نقطه‌ی سربه‌سر شروع شد. بعد <b>سه چیدمان</b> کارگاهی، خطی و سلولی با ویژگی‌ها، مزایا و چالش‌هایشان بررسی شد؛ سپس فرق <b>برنامه‌ریزی و زمان‌بندی</b> و شاخص‌های زمان‌بندی آمد، و در آخر <b>مدیریت موجودی</b>: چرا موجودی داریم، هزینه‌هایش، و <b>مدل EOQ</b>.</p>
+
+<nav class="card toc" aria-label="فهرست مطالب">
+  <b>فهرست مطالب</b>
+  <ol>
+    <li><a href="#breakeven">مرور: نمودار هزینه و نقطه‌ی سربه‌سر</a></li>
+    <li><a href="#layout">چیدمان چیست؟</a></li>
+    <li><a href="#jobshop">چیدمان کارگاهی (Job Shop)</a></li>
+    <li><a href="#line">چیدمان خطی (Line Flow)</a></li>
+    <li><a href="#cell">چیدمان سلولی (Cellular)</a></li>
+    <li><a href="#compare">مقایسه و انتخاب چیدمان</a></li>
+    <li><a href="#schedule">برنامه‌ریزی و زمان‌بندی</a></li>
+    <li><a href="#inventory">چرا موجودی داریم؟</a></li>
+    <li><a href="#eoq">مدل اقتصادی سفارش (EOQ)</a></li>
+    <li><a href="#policy">مدل‌ها و سیاست‌های دیگر</a></li>
+    <li><a href="#mistakes">اشتباه‌های رایج</a></li>
+    <li><a href="#quiz">خودآزمایی</a></li>
+    <li><a href="#summary">جمع‌بندی</a></li>
+  </ol>
+</nav>
+
+<h2 id="breakeven"><span class="n">۱</span>مرور: نمودار هزینه و نقطه‌ی سربه‌سر</h2>
+<div class="card"><span class="formula">C(Q) = F + V × Q</span></div>
+<p>استاد گفت نمودارش را برای خودتان بکشید:</p>
+<svg viewBox="0 0 420 240" role="img" aria-label="نمودار هزینه‌ی ثابت و متغیر و نقطه‌ی سربه‌سر" style="width:100%;max-width:460px;display:block;margin:8px auto;background:#fff;border:1px solid var(--line);border-radius:12px">
+  <line x1="50" y1="200" x2="400" y2="200" stroke="#1F2A44" stroke-width="1.5"/>
+  <line x1="50" y1="200" x2="50" y2="20" stroke="#1F2A44" stroke-width="1.5"/>
+  <text x="395" y="222" font-size="13" text-anchor="start" fill="#6B7489">Q (تعداد)</text>
+  <text x="56" y="22" font-size="13" fill="#6B7489">هزینه</text>
+  <line x1="50" y1="120" x2="390" y2="120" stroke="#C8772E" stroke-width="3"/>
+  <text x="385" y="112" font-size="13" text-anchor="start" fill="#C8772E">هزینه‌ی ثابت (F)</text>
+  <line x1="50" y1="200" x2="370" y2="40" stroke="#2457A6" stroke-width="3"/>
+  <text x="290" y="44" font-size="13" text-anchor="start" fill="#2457A6">هزینه‌ی متغیر (V×Q)</text>
+  <circle cx="210" cy="120" r="6" fill="#B3261E"/>
+  <line x1="210" y1="120" x2="210" y2="200" stroke="#B3261E" stroke-dasharray="4 4"/>
+  <text x="210" y="216" font-size="12" text-anchor="middle" fill="#B3261E">نقطه‌ی سربه‌سر</text>
+</svg>
+<ul>
+  <li><b>هزینه‌ی ثابت:</b> خطی موازی محور افقی (مثل آب، برق، گاز، تلفن کارخانه).</li>
+  <li><b>هزینه‌ی متغیر:</b> از مبدأ مختصات به‌صورت صعودی بالا می‌رود؛ تابعی از Q است.</li>
+  <li><b>نقطه‌ی سربه‌سر</b> <span class="en">(Break-even Point)</span>: نقطه‌ی تلاقی، جایی که هزینه‌ی ثابت و متغیر برابرند.</li>
+  <li>بعد از آن نقطه، هزینه‌ی متغیر از ثابت بیشتر است؛ قبل از آن، هزینه‌ی ثابت بیشتر است.</li>
+</ul>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): در بیشتر کتاب‌ها، نمودار سربه‌سر دو خط دیگر دارد: <b>هزینه‌ی کل</b> (که از ارتفاع F شروع می‌شود) و <b>درآمد کل</b> (از مبدأ)؛ نقطه‌ی سربه‌سر تلاقی این دو است و سمت راستش سود است. برای امتحان، روایت کلاس را بنویسید.</div>
+
+<h2 id="layout"><span class="n">۲</span>چیدمان چیست؟</h2>
+<div class="key">📝 <b>چیدمان</b> = <b>نحوه‌ی استقرار ماشین‌ها و ایستگاه‌ها</b>؛ یعنی ماشین‌آلات و دستگاه‌ها چطور کنار هم قرار بگیرند و ایستگاه‌ها به چه ترتیبی باشند.</div>
+<p>معادل‌ها: <b>لی‌آوت</b> <span class="en">(Layout)</span>، <b>جانمایی</b>، و در بعضی کتاب‌ها <b>لوکیشن</b> <span class="en">(Location)</span>؛ هرچند لوکیشن دقیق‌تر یعنی «مکان‌یابی».</p>
+<h3>چهار هدف چیدمان درست</h3>
+<ol>
+  <li>حذف یا کاهش <b>جابه‌جایی‌های غیرضروری</b> <span class="en">(movements)</span></li>
+  <li>کاهش <b>فاصله‌ی حمل مواد</b> خام</li>
+  <li>کاهش <b>زمان‌های انتظار</b> <span class="en">(Waiting Time)</span> بین ایستگاه‌ها</li>
+  <li><b>جریان تولید</b> روان‌تر و سریع‌تر</li>
+</ol>
+<div class="key">🔁 <b>چیدمان U شکل:</b> در کارخانه‌ها معمولاً (حدود ۸۰ تا ۹۰ درصد) دستگاه‌ها را <b>U شکل</b> می‌چینند و این بهترین نوع چیدمان دانسته شد. ترکیبی هم ممکن است.</div>
+<h3>NC و CNC</h3>
+<p>این چیدمان بیشتر برای دستگاه‌های <b>NC</b> <span class="en">(Numerical Control)</span>، یعنی کنترل عددی غیرکامپیوتری، و <b>CNC</b> <span class="en">(Computer Numerical Control)</span> است؛ هر کدام در دو نوع <b>فرز</b> و <b>تراش</b>. در فرز، محور به‌صورت عمودی کار می‌کند.</p>
+
+<h2 id="jobshop"><span class="n">۳</span>چیدمان کارگاهی <span class="en">(Job Shop)</span></h2>
+<p>تولید به‌صورت <b>کارگاه به کارگاه</b> یا <b>بخش به بخش</b> <span class="en">(section to section)</span> انجام می‌شود؛ هر مسیر تولید، یک محصول (A، B، C…) می‌سازد.</p>
+<div class="grid2">
+  <div class="card"><b>ویژگی‌ها</b>• تنوع محصول <b>بالا</b><br>• حجم تولید <b>پایین تا متوسط</b> (تنوع با حجم رابطه‌ی عکس دارد)<br>• انعطاف‌پذیری <b>بالا</b><br>• برنامه‌ریزی <b>پیچیده‌تر</b></div>
+  <div class="card"><b>مزیت</b>• انعطاف‌پذیری بالا</div>
+  <div class="card"><b>چالش (عیب)</b>• <b>زمان انتظار و صف</b> طولانی‌تر<br>• امکان ایجاد <b>گلوگاه</b> <span class="en">(Bottleneck)</span></div>
+</div>
+<h3>رفع گلوگاه</h3>
+<p>دو راه: <b>اضافه‌کاری</b> (افزایش ساعت کاری، که معمولاً ۸ ساعت است) یا <b>اضافه کردن دستگاه</b>. هر دو حساب‌وکتاب می‌شوند و هر کدام <b>کم‌هزینه‌تر</b> باشد انتخاب می‌شود.</p>
+
+<h2 id="line"><span class="n">۴</span>چیدمان خطی <span class="en">(Line Flow)</span></h2>
+<p>دستگاه‌ها <b>به ترتیب و پشت سر هم</b> (سری) قرار می‌گیرند.</p>
+<div class="grid2">
+  <div class="card"><b>ویژگی‌ها</b>• حجم تولید <b>بالا</b> (تولید انبوه)<br>• محصولات <b>استاندارد</b> (مثل پیچ و مهره)<br>• حرکت محصول <b>مرحله‌ای</b> با زمان‌های نسبتاً <b>منظم</b><br>• معمولاً دستگاه‌های گران مثل CNC، تا هزینه در تیراژ بالا سرشکن شود</div>
+  <div class="card"><b>مزایا (به روایت کلاس)</b>• کاهش <b>زمان جریان</b> تولید<br>• کاهش <b>هزینه</b><br>• بهره‌وری و سرعت بالاتر<br>• زمان انتظار و گلوگاه کمتر، چون تنوع کم است<br>• انعطاف‌پذیری پایین<br>• ریسک توقف کل خط کمتر، چون دستگاه‌ها سری‌اند و دستگاه بعدی پوشش می‌دهد</div>
+</div>
+<p>در اسلاید، برای چیدمان خطی چالشی نیامده بود و استاد هم آن را عیب‌دار ندانست.</p>
+<div class="warn">⚠️ <b>دقت کنید (گفته‌نشده در کلاس):</b> در بیشتر کتاب‌ها، از جمله ادبیات رایج مدیریت عملیات، <b>«کاهش انعطاف‌پذیری» و «ریسک توقف کل خط با خرابی یک دستگاه»</b> جزو <b>معایب</b> چیدمان خطی شمرده می‌شوند: چون ایستگاه‌ها پشت سر هم‌اند، خرابی یک دستگاه می‌تواند کل خط را بخواباند. عبارت اسلاید هم شبیه همین است. سر کلاس بعد از استاد بپرسید کدام روایت ملاک امتحان است.</div>
+
+<h2 id="cell"><span class="n">۵</span>چیدمان سلولی <span class="en">(Cellular Manufacturing)</span></h2>
+<div class="key">📝 <b>ایده‌ی اصلی:</b> <b>گروه‌بندی قطعات مشابه و پردازش آن‌ها در یک سلول.</b> دستگاه‌ها و ابزارهایی که وجه مشترک دارند، کنار هم در یک سلول قرار می‌گیرند.</div>
+<ul>
+  <li>حرکت بین قسمت‌ها و بخش‌ها <b>کم</b> می‌شود.</li>
+  <li>انعطاف‌پذیری آن <b>بیشتر از خطی</b> است، چون تنوع دارد.</li>
+  <li>در اسلاید عیبی برایش نیامده؛ ولی استاد گفت هیچ چیز <b>مطلق</b> نیست: هر سیستمی مزایا و معایبی دارد و فقط نسبتشان فرق می‌کند.</li>
+</ul>
+
+<h2 id="compare"><span class="n">۶</span>مقایسه و انتخاب چیدمان</h2>
+<table>
+  <tr><th></th><th>کارگاهی</th><th>سلولی</th><th>خطی</th></tr>
+  <tr><th>تنوع</th><td>بالا</td><td>متوسط (قطعات مشابه)</td><td>پایین</td></tr>
+  <tr><th>حجم</th><td>پایین تا متوسط</td><td>متوسط</td><td>بالا</td></tr>
+  <tr><th>انعطاف</th><td>بالا</td><td>بیشتر از خطی</td><td>پایین</td></tr>
+  <tr><th>چالش</th><td>زمان انتظار، گلوگاه</td><td>—</td><td>— (کلاس) / توقف خط (کتاب‌ها)</td></tr>
+</table>
+<div class="key">🧭 <b>قاعده‌ی انتخاب:</b> حجم <b>زیاد</b> ← خطی. حجم <b>کم</b> با تنوع زیاد ← کارگاهی (یا سلولی). حجم <b>متوسط</b> ← بهترین کار <b>ترکیبی</b> است، مثل خطی‑سلولی یا خطی‑کارگاهی.</div>
+
+<h2 id="schedule"><span class="n">۷</span>برنامه‌ریزی و زمان‌بندی</h2>
+<p>بعد از چیدمان، باید برنامه داشته باشیم. این دو را با هم اشتباه نکنید:</p>
+<table>
+  <tr><th>برنامه‌ریزی <span class="en">(Planning)</span></th><th>زمان‌بندی <span class="en">(Scheduling)</span></th></tr>
+  <tr><td><b>چه چیزی</b> و <b>در چه بازه‌ی زمانی</b> تولید شود <span class="en">(What / When)</span></td><td><b>ترتیب دقیق اجرای عملیات‌ها</b>: اول کدام عملیات، بعد کدام</td></tr>
+</table>
+<h3>شاخص‌های عملکرد زمان‌بندی</h3>
+<table>
+  <tr><th>شاخص</th><th>معنا</th></tr>
+  <tr><td><b>Makespan</b></td><td>مدت زمان کل تکمیل <b>همه‌ی</b> سفارش‌ها (زمان خاتمه)</td></tr>
+  <tr><td><b>L<sub>max</sub></b></td><td><b>بیشینه‌ی تأخیر</b> <span class="en">(Maximum Lateness)</span></td></tr>
+  <tr><td><b>Tardiness</b></td><td>تأخیر <b>هر</b> سفارش</td></tr>
+  <tr><td><b>Flow Time</b></td><td><b>زمان حضور</b> در سیستم</td></tr>
+</table>
+<p>معروف‌ترین‌ها: <b>Makespan</b> و <b>L<sub>max</sub></b>.</p>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): Lateness می‌تواند منفی باشد (زودتر از موعد)، ولی Tardiness هیچ‌وقت منفی نیست: <span class="en">Tardiness = max(0, Lateness)</span>.</div>
+
+<h2 id="inventory"><span class="n">۸</span>چرا موجودی داریم؟</h2>
+<div class="key">📝 موجودی یک <b>بالشتک ایمنی</b> است، یعنی <b>ذخیره‌ی اطمینان</b> <span class="en">(Safety Stock)</span>: ریسک <b>کمبود</b> را کم می‌کند و نمی‌گذارد خط تولید بخوابد.</div>
+<h3>چه وقت به موجودی نیاز داریم؟</h3>
+<ul>
+  <li>وقتی بین <b>عرضه و تقاضا</b> تفاوت باشد</li>
+  <li>بین زمان‌های <b>خرید و تولید</b></li>
+  <li>وقتی <b>عدم قطعیت</b> در <b>تقاضا</b> (مثلاً فصلی) یا در <b>زمان تحویل</b> <span class="en">(Lead Time)</span> داریم</li>
+</ul>
+<p>در حالت کلی، تقاضا را به‌طور پیش‌فرض <b>قطعی و ثابت</b> فرض می‌کنیم، مگر در شرایط عدم قطعیت یا تقاضای فصلی.</p>
+<h3>چهار هزینه‌ی موجودی</h3>
+<div class="grid2">
+  <div class="card"><b>نگهداری (H)</b></div>
+  <div class="card"><b>سرمایه</b>هزینه‌ی سرمایه‌ی راکد</div>
+  <div class="card"><b>انبار</b>هزینه‌ی فضا</div>
+  <div class="card"><b>منسوخ یا فاسد شدن</b>برای کالاهای فاسدشدنی، یا از دست رفتن کالا</div>
+</div>
+
+<h2 id="eoq"><span class="n">۹</span>مدل اقتصادی سفارش <span class="en">(EOQ)</span></h2>
+<h3>فرض‌های مدل (همه ثابت و قطعی)</h3>
+<ul>
+  <li><b>تقاضا با نرخ ثابت</b>: D</li>
+  <li>هر بار <b>مقدار سفارش ثابت</b>: Q</li>
+  <li><b>هزینه‌ی ثابت هر سفارش</b>: S (مثل حمل‌ونقل و هزینه‌های اداری)</li>
+  <li><b>هزینه‌ی نگهداری</b> هر واحد در سال: H، ثابت</li>
+  <li>شرایط <b>قطعی</b> است، نه احتمالی یا فازی؛ و <b>کمبود نداریم</b>.</li>
+</ul>
+<div class="card"><span class="formula">Q* = √(2DS / H)</span><p style="text-align:center;margin:0">مقدار بهینه‌ی سفارش</p></div>
+<p>مدل <b>EPQ</b> <span class="en">(Economic Production Quantity)</span> هم نام برده شد.</p>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): مثال عددی: اگر D = ۱۰۰۰ واحد در سال، S = ۵۰ و H = ۱۰ باشد، Q* = √(2×1000×50/10) = √10000 = ۱۰۰ واحد. در EOQ، هزینه‌ی کل سفارش‌دهی و هزینه‌ی کل نگهداری در Q* با هم برابرند.</div>
+
+<h2 id="policy"><span class="n">۱۰</span>مدل‌ها و سیاست‌های دیگر</h2>
+<p>این‌ها <b>فقط در حد تیتر</b>، برای اطلاعات عمومی (جزو این درس نیستند و در درس کنترل موجودی می‌آیند):</p>
+<ul>
+  <li><b>مدل با کمبود</b> <span class="en">(Backorder)</span>: کمبود تا حدی جبران می‌شود؛ در مدل با کمبود مجاز، <b>P</b> (نرخ تولید یا تحویل) هم وارد می‌شود.</li>
+  <li><b>مدل با موجودی محدود و نامحدود</b></li>
+</ul>
+<table>
+  <tr><th>سیاست سفارش</th><th>روش</th></tr>
+  <tr><td><b>Q System</b> <span class="en">(Continuous Review)</span></td><td>بررسی <b>دائمی</b>؛ وقتی موجودی به <b>نقطه‌ی سفارش</b> رسید، سفارش می‌دهیم</td></tr>
+  <tr><td><b>P System</b> <span class="en">(Periodic Review)</span></td><td>بررسی <b>دوره‌ای</b>؛ سفارش تا رسیدن به <b>سطح هدف</b></td></tr>
+</table>
+<p><b>جلسه‌ی بعد:</b> برنامه‌ریزی نیازمندی‌های مواد <span class="en">(MRP)</span> و ERP.</p>
+
+<h2 id="mistakes"><span class="n">۱۱</span>اشتباه‌های رایج</h2>
+<ul>
+  <li><b>«لوکیشن همیشه یعنی چیدمان.»</b> لوکیشن دقیق‌تر یعنی مکان‌یابی؛ فقط بعضی کتاب‌ها آن را چیدمان ترجمه کرده‌اند.</li>
+  <li><b>«در چیدمان سلولی دستگاه‌ها به ترتیب پشت سر هم‌اند.»</b> نه؛ آن خطی است. در سلولی، دستگاه‌های <b>مشابه</b> در یک سلول‌اند.</li>
+  <li><b>«کارگاهی حجم بالا دارد.»</b> نه؛ تنوع بالا، حجم پایین تا متوسط.</li>
+  <li><b>«برای حجم متوسط یکی از سه چیدمان را انتخاب کن.»</b> بهترین کار ترکیبی است.</li>
+  <li><b>«برنامه‌ریزی و زمان‌بندی یکی‌اند.»</b> نه؛ برنامه‌ریزی چه و کی، زمان‌بندی ترتیب دقیق عملیات.</li>
+  <li><b>«Tardiness همان بیشینه‌ی تأخیر است.»</b> نه؛ بیشینه L<sub>max</sub> است، Tardiness تأخیر هر سفارش.</li>
+  <li><b>«EOQ کمبود را هم در نظر می‌گیرد.»</b> نه؛ EOQ کمبود ندارد و همه چیز در آن ثابت و قطعی است.</li>
+</ul>
+
+<h2 id="quiz"><span class="n">۱۲</span>خودآزمایی</h2>
+<details><summary>۱. در نمودار کلاس، خط هزینه‌ی ثابت و هزینه‌ی متغیر چه شکلی دارند و نقطه‌ی سربه‌سر کجاست؟</summary>
+  <p class="ans">ثابت: موازی محور افقی. متغیر: صعودی از مبدأ. نقطه‌ی سربه‌سر: تلاقی دو خط، جایی که این دو برابرند.</p></details>
+<details><summary>۲. چیدمان را تعریف کنید و سه معادل آن را بنویسید.</summary>
+  <p class="ans">نحوه‌ی استقرار ماشین‌ها و ایستگاه‌ها. معادل‌ها: لی‌آوت، جانمایی، و در بعضی کتاب‌ها لوکیشن.</p></details>
+<details><summary>۳. چهار هدف چیدمان درست کدام‌اند؟</summary>
+  <p class="ans">کاهش جابه‌جایی غیرضروری، کاهش فاصله‌ی حمل مواد، کاهش زمان انتظار، روان‌تر شدن جریان تولید.</p></details>
+<details><summary>۴. رایج‌ترین شکل چیدمان در کارخانه‌ها چیست؟</summary>
+  <p class="ans">چیدمان U شکل (حدود ۸۰ تا ۹۰ درصد).</p></details>
+<details><summary>۵. ویژگی‌ها، مزیت و چالش چیدمان کارگاهی را بنویسید.</summary>
+  <p class="ans">ویژگی: تنوع بالا، حجم پایین تا متوسط، انعطاف بالا، برنامه‌ریزی پیچیده. مزیت: انعطاف‌پذیری. چالش: زمان انتظار و صف بیشتر و امکان گلوگاه.</p></details>
+<details><summary>۶. گلوگاه در چیدمان کارگاهی را چطور رفع می‌کنند؟</summary>
+  <p class="ans">با اضافه‌کاری یا اضافه کردن دستگاه؛ هر کدام کم‌هزینه‌تر بود.</p></details>
+<details><summary>۷. سه ویژگی چیدمان خطی را بنویسید.</summary>
+  <p class="ans">حجم تولید بالا، محصولات استاندارد (مثل پیچ و مهره)، حرکت مرحله‌ای با زمان‌های نسبتاً منظم.</p></details>
+<details><summary>۸. ایده‌ی اصلی چیدمان سلولی چیست؟</summary>
+  <p class="ans">گروه‌بندی قطعات مشابه و پردازش آن‌ها در یک سلول؛ حرکت بین بخش‌ها کم می‌شود و انعطاف از خطی بیشتر است.</p></details>
+<details><summary>۹. برای حجم تولید متوسط، کدام چیدمان پیشنهاد شد؟</summary>
+  <p class="ans">چیدمان ترکیبی (مثل خطی‑سلولی یا خطی‑کارگاهی).</p></details>
+<details><summary>۱۰. فرق برنامه‌ریزی و زمان‌بندی چیست؟</summary>
+  <p class="ans">برنامه‌ریزی: چه چیزی و در چه بازه‌ای تولید شود. زمان‌بندی: ترتیب دقیق اجرای عملیات‌ها.</p></details>
+<details><summary>۱۱. چهار شاخص زمان‌بندی را با معنایشان بنویسید. کدام دو معروف‌ترند؟</summary>
+  <p class="ans">Makespan: زمان تکمیل همه‌ی سفارش‌ها. Lmax: بیشینه‌ی تأخیر. Tardiness: تأخیر هر سفارش. Flow Time: زمان حضور در سیستم. معروف‌ترین: Makespan و Lmax.</p></details>
+<details><summary>۱۲. چرا موجودی نگه می‌داریم و چهار هزینه‌ی آن چیست؟</summary>
+  <p class="ans">به‌عنوان بالشتک ایمنی (ذخیره‌ی اطمینان) برای کم کردن ریسک کمبود. هزینه‌ها: نگهداری، سرمایه‌ی راکد، انبار (فضا)، منسوخ یا فاسد شدن.</p></details>
+<details><summary>۱۳. فرض‌های مدل EOQ و فرمول آن را بنویسید.</summary>
+  <p class="ans">تقاضای ثابت D، مقدار سفارش ثابت Q، هزینه‌ی ثابت هر سفارش S، هزینه‌ی نگهداری ثابت H، شرایط قطعی و بدون کمبود. Q* = √(2DS/H).</p></details>
+<details><summary>۱۴. فرق Q System و P System چیست؟</summary>
+  <p class="ans">Q: بررسی دائمی و سفارش وقتی موجودی به نقطه‌ی سفارش برسد. P: بررسی دوره‌ای و سفارش تا سطح هدف.</p></details>
+
+<h2 id="summary"><span class="n">۱۳</span>جمع‌بندی</h2>
+<div class="card">
+  <p>هزینه‌ی کل C(Q) = F + V×Q است و نقطه‌ی سربه‌سر در نمودار کلاس، تلاقی خط ثابت و خط متغیر است. چیدمان یعنی نحوه‌ی استقرار ماشین‌ها و ایستگاه‌ها، با چهار هدف: جابه‌جایی کمتر، حمل مواد کوتاه‌تر، انتظار کمتر، جریان روان‌تر؛ رایج‌ترین شکل آن U است. کارگاهی تنوع و انعطاف بالا و حجم کم دارد ولی زمان انتظار و گلوگاه دارد؛ خطی حجم بالا و محصول استاندارد دارد و زمان جریان و هزینه را کم می‌کند؛ سلولی قطعات مشابه را در یک سلول پردازش می‌کند؛ برای حجم متوسط، ترکیبی بهترین است. برنامه‌ریزی می‌گوید چه و کی، زمان‌بندی ترتیب دقیق را؛ شاخص‌های آن Makespan، Lmax، Tardiness و Flow Time‌اند. موجودی ذخیره‌ی اطمینان است و چهار هزینه دارد؛ EOQ با فرض همه چیز ثابت و بدون کمبود، Q* = √(2DS/H) را می‌دهد.</p>
+</div>
+
+<h3>کارهای این هفته</h3>
+<ul class="check">
+  <li>نمودار سربه‌سر کلاس را یک بار بکشید.</li>
+  <li>جدول مقایسه‌ی سه چیدمان را بدون نگاه بازسازی کنید.</li>
+  <li>چهار شاخص زمان‌بندی را با معنایشان حفظ کنید.</li>
+  <li>فرض‌ها و فرمول EOQ را حفظ کنید و یک مثال عددی حل کنید.</li>
+  <li>درباره‌ی «معایب چیدمان خطی» از استاد بپرسید کدام روایت ملاک امتحان است.</li>
+  <li>برای جلسه‌ی بعد، MRP را یک بار بخوانید.</li>
+</ul>
+
+<footer>ساخته‌شده با کمک هوش مصنوعی از متن جلسه‌ی ۶ · بخش‌های «🤖 پیش‌نگاه» و «⚠️ دقت کنید» در کلاس گفته نشده‌اند · مخزن مطالعه‌ی ارشد</footer>
+</main>
+</body>
+</html>

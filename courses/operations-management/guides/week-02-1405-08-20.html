@@ -37,7 +37,7 @@
   .chain i { color: var(--accent); font-style: normal; font-weight: 700; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
   .grid3 .card { margin: 0; }
-  .grid3 b { display: block; color: var(--accent); }
+  .grid3 .card > b:first-child { display: block; color: var(--accent); }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
   details summary { cursor: pointer; font-weight: 700; }
   details summary::marker { color: var(--accent); }
