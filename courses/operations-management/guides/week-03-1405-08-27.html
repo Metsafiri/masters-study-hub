@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای مطالعه — مدیریت عملیات، جلسه ۳</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  :root { --bg: #F7F5F0; --ink: #1F2A44; --muted: #6B7489; --accent: #C8772E; --line: #E4E0D6; --card: #fff; --ok: #1F883D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9; font-size: 17px; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 26px; }
+  header small { color: var(--muted); display: block; }
+  h1 { font-size: 1.75rem; margin: .2em 0; line-height: 1.5; }
+  h2 { font-size: 1.3rem; margin: 2.2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--accent); margin-left: .35em; }
+  h3 { font-size: 1.08rem; margin: 1.4em 0 .3em; }
+  a { color: #2457A6; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: system-ui, sans-serif; font-size: .92em; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 14px 0; }
+  .lead { font-size: 1.05rem; }
+  .toc ol { margin: 0; padding-right: 1.3em; list-style: persian; }
+  .key { background: #FFF6EC; border-right: 5px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .ai { background: #EEF2FA; border-right: 5px solid #5B7BC0; border-radius: 10px; padding: 10px 16px; margin: 14px 0; font-size: .94rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 12px; text-align: right; vertical-align: top; }
+  th { background: #EFEBE2; }
+  .topics { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .topics li { counter-increment: t; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; position: relative; padding-right: 54px; }
+  .topics li::before { content: counter(t, persian); position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .9rem; font-weight: 700; }
+  .topics b { display: block; }
+  .topics span.d { color: var(--muted); font-size: .93rem; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 12px 0; }
+  .chain span { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+  .chain i { color: var(--accent); font-style: normal; font-weight: 700; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .grid3 .card { margin: 0; }
+  .grid3 b { display: block; color: var(--accent); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details summary::marker { color: var(--accent); }
+  details[open] summary { margin-bottom: 6px; }
+  details .ans { color: var(--ok); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li::before { content: "☐ "; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 560px) { body { font-size: 16px; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <small>مدیریت عملیات <span class="en">(Production &amp; Operations Management)</span> · جلسه ۳ · ۱۴۰۵/۰۸/۲۷</small>
+  <h1>📘 راهنمای مطالعه‌ی جلسه‌ی سوم: سه سؤال عملیات و هفت سیستم تولیدی</h1>
+</header>
+
+<p class="lead">این جلسه با یک تعریف کامل‌تر از مدیریت تولید و عملیات شروع شد، بعد سه سؤال اساسی عملیات و اهمیت آن آمد، و بیشتر وقت کلاس صرف <b>هفت سیستم تولیدی</b> شد: ناب، چابک، انعطاف‌پذیر، انبوه، یکنواخت، پیوسته و کششی/فشاری. استاد دوباره تأکید کرد این توضیح‌ها در جزوه نیست و باید یادداشت شود.</p>
+
+<nav class="card toc" aria-label="فهرست مطالب">
+  <b>فهرست مطالب</b>
+  <ol>
+    <li><a href="#def">تعریف کامل‌تر مدیریت تولید و عملیات</a></li>
+    <li><a href="#questions">سه سؤال اساسی عملیات</a></li>
+    <li><a href="#why">چرا مدیریت عملیات مهم است؟</a></li>
+    <li><a href="#seven">هفت سیستم تولیدی</a></li>
+    <li><a href="#lean">ناب و به‌موقع (JIT)</a></li>
+    <li><a href="#agile">چابک</a></li>
+    <li><a href="#fms">انعطاف‌پذیر (FMS)</a></li>
+    <li><a href="#mass">انبوه، یکنواخت، پیوسته</a></li>
+    <li><a href="#pull">کششی و فشاری</a></li>
+    <li><a href="#compare">مقایسه‌ی یک‌جا</a></li>
+    <li><a href="#mistakes">اشتباه‌های رایج</a></li>
+    <li><a href="#quiz">خودآزمایی</a></li>
+    <li><a href="#summary">جمع‌بندی</a></li>
+  </ol>
+</nav>
+
+<h2 id="def"><span class="n">۱</span>تعریف کامل‌تر مدیریت تولید و عملیات</h2>
+<div class="key">📝 <b>تعریف:</b> مدیریت تولید و عملیات به <b>مجموعه‌ی تصمیم‌هایی</b> گفته می‌شود که برای <b>طراحی، برنامه‌ریزی، اجرا و بهبود</b> فرایند <b>تبدیل منابع به کالا یا خدمت</b> گرفته می‌شود.</div>
+<p><b>منابع ورودی:</b> نیروی انسانی <span class="en">(HR)</span> · مواد <span class="en">(Material)</span> · ماشین‌آلات و تجهیزات <span class="en">(Equipment)</span> · سرمایه <span class="en">(Capital)</span> · اطلاعات <span class="en">(Information)</span></p>
+<p>کالا برای کارخانه‌های تولیدی است و خدمت برای شرکت‌های خدماتی؛ ولی در این درس بحث ما بیشتر <b>کالا</b> و خط تولید است.</p>
+<div class="chain" aria-label="چهار حوزه‌ی تصمیم">
+  <span>طراحی</span><i>←</i><span>برنامه‌ریزی</span><i>←</i><span>اجرا</span><i>←</i><span>بهبود</span>
+</div>
+
+<h2 id="questions"><span class="n">۲</span>سه سؤال اساسی عملیات</h2>
+<table>
+  <tr><th>سؤال</th><th>به چه چیزی ربط دارد</th></tr>
+  <tr><td><b>چه چیزی</b> تولید کنیم؟ <span class="en">(What)</span></td><td><b>طراحی محصول</b>: تنوع محصولات و مشخصات <span class="en">(Specification)</span></td></tr>
+  <tr><td><b>چگونه</b> تولید کنیم؟ <span class="en">(How)</span></td><td>روش، <b>فناوری</b>، <b>چیدمان</b> و انتخاب <b>فرایند</b></td></tr>
+  <tr><td><b>چه زمانی و چه مقدار</b> تولید کنیم؟ <span class="en">(When / How much)</span></td><td><b>برنامه‌ریزی و زمان‌بندی</b>؛ و برای مقدار: <b>کنترل</b> و <b>ظرفیت</b> (چقدر می‌توانیم تولید کنیم)</td></tr>
+</table>
+<div class="key">⚖️ <b>به‌اندازه تولید کنید:</b> اگر <b>زیاد</b> تولید کنیم، کالا روی دستمان می‌ماند و <b>هزینه‌ی انبارداری</b> می‌دهیم. اگر <b>کم</b> تولید کنیم، مشتری را از دست می‌دهیم و <b>هزینه‌ی مشتری ازدست‌رفته</b> داریم.</div>
+<p><b>برای چه کسی تولید کنیم؟</b> برای مشتری، بر اساس تقاضا. تقاضا یا قطعی است یا <b>پیش‌بینی</b> می‌شود، مثلاً با روش‌های رگرسیون.</p>
+
+<h2 id="why"><span class="n">۳</span>چرا مدیریت عملیات مهم است؟</h2>
+<p>عملیات معمولاً <b>بخش بزرگی از هزینه‌های سازمان</b> را تشکیل می‌دهد، و روی این عامل‌ها اثر مستقیم دارد:</p>
+<div class="grid3">
+  <div class="card"><b>کیفیت</b><span class="en">Quality</span></div>
+  <div class="card"><b>زمان تحویل</b><span class="en">Delivery Time</span></div>
+  <div class="card"><b>هزینه‌ی تولید</b><span class="en">Cost</span></div>
+  <div class="card"><b>انعطاف‌پذیری</b><span class="en">Flexibility</span></div>
+  <div class="card"><b>رضایت مشتری</b><span class="en">Customer Satisfaction</span></div>
+  <div class="card"><b>رقابت‌پذیری</b><span class="en">Competitiveness</span></div>
+</div>
+
+<h2 id="seven"><span class="n">۴</span>هفت سیستم تولیدی</h2>
+<p>پیش از سطوح تصمیم‌گیری، باید سیستم‌های تولیدی را بشناسیم. دسته‌بندی کلاس <b>هفت سیستم</b> است (سیستم‌های دیگری هم وجود دارد):</p>
+<ol class="topics">
+  <li><b>تولید ناب <span class="en">(Lean Production)</span></b></li>
+  <li><b>تولید چابک <span class="en">(Agile)</span></b></li>
+  <li><b>سیستم تولید انعطاف‌پذیر <span class="en">(FMS: Flexible Manufacturing System)</span></b></li>
+  <li><b>تولید انبوه <span class="en">(Mass Production)</span></b></li>
+  <li><b>تولید یکنواخت</b></li>
+  <li><b>تولید پیوسته <span class="en">(Continuous)</span></b></li>
+  <li><b>تولید کششی و فشاری <span class="en">(Pull / Push)</span></b></li>
+</ol>
+<div class="key">💡 این سیستم‌ها <b>مرزهای مشترک زیادی</b> دارند و تفکیکشان کمی سخت است؛ ولی مرز دارند. ناب، JIT، چابک و انعطاف‌پذیر از بهترین سیستم‌ها هستند: سریع به مشتری پاسخ می‌دهند، کیفیت را حفظ می‌کنند و سود را بالا می‌برند.</div>
+
+<h2 id="lean"><span class="n">۵</span>ناب و به‌موقع (JIT)</h2>
+<h3>تولید ناب</h3>
+<ul>
+  <li>سیستمی که <b>زمان پاسخ‌گویی به مشتری را کاهش می‌دهد</b>؛ یعنی محصول مورد نظر مشتری <b>به‌موقع</b> تحویل می‌شود.</li>
+  <li><b>اتلاف را حذف می‌کند</b>: دوباره‌کاری، مواد زائد و دورریز نداریم. اتلاف یعنی هر فعالیتی که <b>ارزش افزوده</b> ایجاد نکند و مشتری حاضر نباشد برایش پول بدهد.</li>
+  <li>چرخه‌ی <b>اصلاح دائمی</b> دارد.</li>
+  <li>نتیجه: راندمان، بهره‌وری، درآمد و سود بالا می‌رود و هزینه پایین می‌آید.</li>
+</ul>
+<h3>تولید به‌موقع <span class="en">(JIT: Just-In-Time)</span></h3>
+<div class="key">📝 <b>تعریف:</b> تولید <b>مقدار مورد نیاز</b>، در <b>زمان مورد نیاز</b>، با <b>حداقل هزینه‌ی نگهداری</b>.</div>
+<ul>
+  <li>JIT <b>زیرشاخه‌ی ناب نیست</b>، ولی با آن <b>ارتباط دارد</b>: از جهت <b>میزان تولید</b>، چون هر دو به‌اندازه‌ی نیاز تولید می‌کنند.</li>
+  <li>سیستمی که تولید ناب دارد، قطعاً JIT هم دارد.</li>
+  <li>در JIT نباید گفت «موجودی کم می‌شود»؛ درستش این است که <b>به‌اندازه‌ی مورد نیاز</b> تولید می‌شود و اتلاف نداریم.</li>
+  <li><b>5S</b> مخصوص ناب نیست؛ باید در همه‌ی سیستم‌ها اجرا شود.</li>
+</ul>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): 5S پنج گام نظم کارگاه است: ساماندهی، نظم و ترتیب، پاکیزگی، استانداردسازی، انضباط <span class="en">(Sort, Set in order, Shine, Standardize, Sustain)</span>. در ادبیات ناب معمولاً هفت نوع اتلاف <span class="en">(Muda)</span> شمرده می‌شود، از جمله تولید اضافه، انتظار، حمل، موجودی و عیب.</div>
+
+<h2 id="agile"><span class="n">۶</span>چابک <span class="en">(Agile)</span></h2>
+<div class="key">📝 <b>تعریف:</b> سیستمی که محصول مورد نیاز مشتری را <b>تند و سریع</b> تأمین می‌کند و به تغییر نیاز مشتری سریع پاسخ می‌دهد، <b>همراه با حفظ کیفیت</b>.</div>
+<ul>
+  <li>سرعت نباید به قیمت کیفیت باشد؛ محصول بی‌کیفیت اصلاً ارزش ندارد.</li>
+  <li>مثال‌های کلاس: اگر گوشی با مدلی که خواسته‌اید، یا خودرویی که خریده‌اید، <b>به‌موقع</b> تحویل شود، آن سیستم چابک است. دولتی یا خصوصی بودن فرقی ندارد.</li>
+  <li><b>حجم سفارش در چابک بالا نیست.</b> اگر تیراژ بالا بخواهیم، به تولید انبوه می‌رویم.</li>
+  <li>یک سازمان می‌تواند <b>هم‌زمان</b> انبوه و چابک باشد.</li>
+</ul>
+
+<h2 id="fms"><span class="n">۷</span>انعطاف‌پذیر <span class="en">(FMS)</span></h2>
+<div class="key">📝 <b>تعریف:</b> سیستمی که به <b>تغییرات در تولید</b>، چه <b>پیش‌بینی‌شده</b> و چه <b>پیش‌بینی‌نشده</b>، واکنش نشان می‌دهد.</div>
+<ul>
+  <li>از نرم‌افزارهای انعطاف‌پذیر، <b>اتوماسیون</b> و فناوری پیشرفته استفاده می‌کند تا <b>محصولات مختلف با مشخصات مختلف</b> تولید کند.</li>
+  <li>از رباتیک، ماشین‌های <b>CNC</b> <span class="en">(Computer Numerical Control)</span> و سیستم جابه‌جایی مواد کمک می‌گیرد تا به نیازهای متغیر بازار سریع پاسخ دهد؛ نتیجه: کیفیت، بهره‌وری و سودآوری بیشتر.</li>
+</ul>
+<h3>سه جزء اصلی FMS</h3>
+<div class="grid3">
+  <div class="card"><b>۱. ماشین‌های CNC</b>ماشین‌های کنترل عددی کامپیوتری</div>
+  <div class="card"><b>۲. سیستم جابه‌جایی مواد</b><span class="en">Material Handling</span></div>
+  <div class="card"><b>۳. کامپیوتر کنترل مرکزی</b><span class="en">Central Control Computer</span></div>
+</div>
+<h3>انعطاف‌پذیر یا چابک؟</h3>
+<div class="key">🧩 <b>انعطاف‌پذیر کلان‌تر است</b> و چابک <b>به نوعی زیرمجموعه‌ی آن</b>. سیستمی که انعطاف‌پذیر باشد <b>قطعاً چابک هم هست</b>، ولی هر سیستم چابکی لزوماً انعطاف‌پذیر نیست. وجه مشترک: هر دو به تغییرات سریع پاسخ می‌دهند. تولید ناب هم می‌تواند FMS باشد.</div>
+
+<h2 id="mass"><span class="n">۸</span>انبوه، یکنواخت، پیوسته</h2>
+<h3>تولید انبوه <span class="en">(Mass Production)</span></h3>
+<ul>
+  <li><b>تیراژ بالا، تنوع پایین.</b></li>
+  <li>قطعه‌های پرکاربرد مثل <b>پیچ و مهره</b> <span class="en">(Bolt &amp; Nut)</span> که در همه‌ی کارخانه‌ها، از جمله خودروسازی، مصرف می‌شود.</li>
+  <li>هرچه تعداد بیشتر شود، هزینه‌ها سرشکن می‌شود و <b>قیمت تمام‌شده پایین می‌آید</b>.</li>
+  <li>دستگاه یک بار تنظیم <span class="en">(Setup)</span> می‌شود و مثلاً هزار عدد می‌زند؛ تغییرپذیری کم است.</li>
+  <li>بیشتر با سیستم‌های <b>کامپیوتری</b> است، نه روش سنتی؛ روش سنتی توان تولید انبوه ندارد و هزینه‌اش هم بالاتر است.</li>
+</ul>
+<h3>تولید یکنواخت</h3>
+<p>با یک <b>نرخ ثابت</b> تولید می‌کند و <b>خط تولید ثابت</b> است. (اگر خط تولید ثابت باشد، به‌جای «انبوه» باید گفت «یکنواخت».)</p>
+<h3>تولید پیوسته <span class="en">(Continuous)</span></h3>
+<div class="key">📝 <b>تعریف:</b> فرایندی که در آن <b>مواد خام به‌طور مداوم</b> وارد سیستم تولید می‌شوند و <b>محصولات نهایی بدون توقف</b> از خط تولید خارج می‌شوند. اسم‌های دیگر: <b>تولید در جریان</b> یا <b>تولید مداوم</b>.</div>
+<ul>
+  <li>تلاش می‌کند عملیات تولید <b>یکپارچه و بدون وقفه</b> انجام شود؛ مثلاً شبانه‌روزی، مثل <b>سیمان</b> یا داروسازی.</li>
+  <li><b>تأمین مواد اولیه</b> در آن بسیار مهم است، چون خط نباید متوقف شود.</li>
+  <li>برای کیفیت در این سیستم بگویید <b>تضمین کیفیت</b> <span class="en">(Quality Assurance)</span>، نه کنترل کیفیت؛ تضمین کیفیت کنترل کیفیت را هم در بر می‌گیرد.</li>
+</ul>
+
+<h2 id="pull"><span class="n">۹</span>کششی و فشاری <span class="en">(Pull / Push)</span></h2>
+<table>
+  <tr><th></th><th>کششی <span class="en">(Pull)</span></th><th>فشاری <span class="en">(Push)</span></th></tr>
+  <tr><th>منطق</th><td>به‌اندازه‌ی <b>تقاضای مشتری</b> تولید می‌کنیم</td><td>تولید می‌کنیم، <b>بعد دنبال مشتری</b> می‌گردیم</td></tr>
+  <tr><th>مثال کلاس</th><td>خودروساز می‌بیند چند نفر یک مدل را می‌خواهند و همان‌قدر می‌سازد</td><td>صد عدد می‌سازد و بعد دنبال خریدار می‌رود</td></tr>
+  <tr><th>هزینه‌ها</th><td>بدون هزینه‌ی انبارداری اضافه</td><td>انبارداری، نگهداری، تبلیغ و بازاریابی</td></tr>
+  <tr><th>سرمایه</th><td><b>گردش مالی</b>: تولید ← فروش ← پول ← تولید دوباره</td><td>سرمایه <b>راکد</b> می‌شود (پول می‌خوابد)</td></tr>
+  <tr><th>درازمدت</th><td>✅ بهتر و بهینه‌تر</td><td>❌ شاید کوتاه‌مدت جواب بدهد، ولی درازمدت ضرر دارد</td></tr>
+</table>
+<div class="key">📝 <b>نتیجه‌ی کلاس:</b> در حالت کلی <b>کششی از فشاری بهتر است</b>، و این به نوع محصول بستگی ندارد. <b>JIT یک سیستم کششی است</b>، چون به‌اندازه‌ی نیاز تولید می‌کند.</div>
+<ul>
+  <li><b>شروع کار لزوماً فشاری نیست:</b> می‌توان تقاضا را با داده‌های سال‌های گذشته (سری زمانی، میانگین تقاضا) پیش‌بینی کرد و از همان اول کششی تولید کرد.</li>
+  <li>در کلاس مثال‌های نقض مطرح شد: کالاهای اساسی مثل روغن در بازار تورمی، شرکت‌های کوچک با سرمایه‌ی در گردش کم، خودروهای ناقص در پارکینگ که منتظر یک قطعه‌اند، و برندی مثل اپل که با برندسازی فروش انبوهش را به کششی نزدیک کرده است.</li>
+  <li><b>پاسخ استاد:</b> این تعریف‌ها برای <b>شرایط کلی و عادی</b> است. هدف درس سیستمی است که <b>در درازمدت</b> سود و بهره‌وری بیشتر و هزینه‌ی کمتر بدهد؛ برای آن هدف، کششی بهتر است. کار <b>ترکیبی (هیبریدی)</b> هم می‌تواند خوب باشد.</li>
+</ul>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): ابزار معروف سیستم کششی <b>کانبان</b> <span class="en">(Kanban)</span> است: کارتی که فقط وقتی مصرف شد، اجازه‌ی تولید یا سفارش دوباره می‌دهد.</div>
+
+<h2 id="compare"><span class="n">۱۰</span>مقایسه‌ی یک‌جا</h2>
+<table>
+  <tr><th>سیستم</th><th>جمله‌ی کلیدی برای امتحان</th></tr>
+  <tr><td>ناب</td><td>کاهش زمان پاسخ‌گویی به مشتری، تحویل به‌موقع، حذف اتلاف</td></tr>
+  <tr><td>JIT</td><td>مقدار مورد نیاز، زمان مورد نیاز، حداقل هزینه‌ی نگهداری؛ کششی</td></tr>
+  <tr><td>چابک</td><td>پاسخ تند و سریع به نیاز مشتری با حفظ کیفیت؛ حجم پایین</td></tr>
+  <tr><td>انعطاف‌پذیر</td><td>واکنش به تغییرات پیش‌بینی‌شده و نشده؛ CNC، جابه‌جایی مواد، کنترل مرکزی</td></tr>
+  <tr><td>انبوه</td><td>تیراژ بالا، تنوع پایین؛ پیچ و مهره</td></tr>
+  <tr><td>یکنواخت</td><td>نرخ ثابت، خط تولید ثابت</td></tr>
+  <tr><td>پیوسته</td><td>ورود مداوم مواد، خروج بی‌توقف محصول؛ سیمان</td></tr>
+  <tr><td>کششی / فشاری</td><td>بر اساس تقاضا / تولید و بعد یافتن مشتری؛ کششی بهتر است</td></tr>
+</table>
+
+<h2 id="mistakes"><span class="n">۱۱</span>اشتباه‌های رایج</h2>
+<ul>
+  <li><b>«JIT زیرشاخه‌ی تولید ناب است.»</b> نه؛ زیرشاخه نیست، ولی از جهت میزان تولید با آن ارتباط دارد.</li>
+  <li><b>«در JIT موجودی کم می‌شود.»</b> بهتر است بگویید به‌اندازه‌ی نیاز تولید می‌شود.</li>
+  <li><b>«5S مخصوص تولید ناب است.»</b> نه؛ در همه‌ی سیستم‌ها باید اجرا شود.</li>
+  <li><b>«چابک یعنی سریع، حتی با کیفیت پایین‌تر.»</b> نه؛ سرعت همراه با حفظ کیفیت.</li>
+  <li><b>«چابک برای تیراژ بالاست.»</b> نه؛ تیراژ بالا یعنی انبوه.</li>
+  <li><b>«هر سیستم چابکی انعطاف‌پذیر است.»</b> برعکس است؛ هر سیستم انعطاف‌پذیری چابک است.</li>
+  <li><b>«فشاری گاهی بهتر است، بستگی به محصول دارد.»</b> در حالت کلی و درازمدت، کششی بهتر است.</li>
+  <li><b>«در تولید پیوسته کنترل کیفیت داریم.»</b> بگویید تضمین کیفیت، که کلان‌تر است.</li>
+</ul>
+
+<h2 id="quiz"><span class="n">۱۲</span>خودآزمایی</h2>
+<details><summary>۱. تعریف کامل مدیریت تولید و عملیات چیست؟</summary>
+  <p class="ans">مجموعه‌ی تصمیم‌هایی برای طراحی، برنامه‌ریزی، اجرا و بهبود فرایند تبدیل منابع (نیروی انسانی، مواد، ماشین‌آلات، سرمایه، اطلاعات) به کالا یا خدمت.</p></details>
+<details><summary>۲. سه سؤال اساسی عملیات و موضوع هر کدام را بنویسید.</summary>
+  <p class="ans">چه چیزی (طراحی محصول: تنوع و مشخصات)؛ چگونه (فناوری، چیدمان، فرایند)؛ چه زمانی و چه مقدار (برنامه‌ریزی و زمان‌بندی، کنترل و ظرفیت).</p></details>
+<details><summary>۳. تولید بیشتر یا کمتر از تقاضا هر کدام چه هزینه‌ای دارد؟</summary>
+  <p class="ans">بیشتر: هزینه‌ی انبارداری و نگهداری. کمتر: هزینه‌ی مشتری ازدست‌رفته.</p></details>
+<details><summary>۴. مدیریت عملیات روی کدام عامل‌ها اثر دارد؟</summary>
+  <p class="ans">کیفیت، زمان تحویل، هزینه‌ی تولید، انعطاف‌پذیری، رضایت مشتری، رقابت‌پذیری؛ و بخش بزرگی از هزینه‌های سازمان است.</p></details>
+<details><summary>۵. هفت سیستم تولیدی کلاس را نام ببرید.</summary>
+  <p class="ans">ناب، چابک، انعطاف‌پذیر (FMS)، انبوه، یکنواخت، پیوسته، کششی و فشاری.</p></details>
+<details><summary>۶. JIT را تعریف کنید. رابطه‌اش با تولید ناب چیست؟</summary>
+  <p class="ans">تولید مقدار مورد نیاز در زمان مورد نیاز با حداقل هزینه‌ی نگهداری. زیرشاخه‌ی ناب نیست، ولی از جهت میزان تولید با آن مرتبط است؛ سیستمی که ناب باشد JIT هم دارد.</p></details>
+<details><summary>۷. اتلاف در تولید ناب یعنی چه؟</summary>
+  <p class="ans">هر فعالیتی که ارزش افزوده ایجاد نکند و مشتری حاضر نباشد برایش هزینه بدهد؛ مثل دوباره‌کاری، مواد زائد و دورریز.</p></details>
+<details><summary>۸. تولید چابک چیست و چرا برای تیراژ بالا نیست؟</summary>
+  <p class="ans">پاسخ تند و سریع به نیاز مشتری با حفظ کیفیت. حجم سفارش در آن بالا نیست؛ برای تیراژ بالا تولید انبوه به کار می‌رود.</p></details>
+<details><summary>۹. FMS را تعریف کنید و سه جزء اصلی آن را نام ببرید.</summary>
+  <p class="ans">سیستمی که به تغییرات تولید، پیش‌بینی‌شده یا نشده، واکنش نشان می‌دهد. اجزا: ماشین‌های CNC، سیستم جابه‌جایی مواد، کامپیوتر کنترل مرکزی.</p></details>
+<details><summary>۱۰. رابطه‌ی انعطاف‌پذیر و چابک چیست؟</summary>
+  <p class="ans">انعطاف‌پذیر کلان‌تر است و چابک به نوعی زیرمجموعه‌ی آن. هر سیستم انعطاف‌پذیری چابک هم هست، ولی برعکسش لزوماً نه.</p></details>
+<details><summary>۱۱. تولید پیوسته را تعریف کنید و یک مثال بزنید.</summary>
+  <p class="ans">فرایندی که مواد خام به‌طور مداوم وارد آن می‌شوند و محصول نهایی بدون توقف خارج می‌شود (تولید در جریان یا مداوم). مثال: سیمان.</p></details>
+<details><summary>۱۲. چرا در حالت کلی تولید کششی از فشاری بهتر است؟</summary>
+  <p class="ans">چون به‌اندازه‌ی تقاضا تولید می‌کند: هزینه‌ی انبارداری و تبلیغ اضافه ندارد و سرمایه در گردش است، در حالی که در فشاری سرمایه راکد می‌شود و در درازمدت ضرر دارد.</p></details>
+
+<h2 id="summary"><span class="n">۱۳</span>جمع‌بندی</h2>
+<div class="card">
+  <p>مدیریت تولید و عملیات مجموعه‌ی تصمیم‌های طراحی، برنامه‌ریزی، اجرا و بهبود در تبدیل منابع به کالاست، و به سه سؤال جواب می‌دهد: چه، چگونه، و کی و چقدر تولید کنیم. باید به‌اندازه تولید کرد. هفت سیستم تولیدی معرفی شد. ناب زمان پاسخ‌گویی را کم و اتلاف را حذف می‌کند؛ JIT به‌اندازه و به‌موقع تولید می‌کند و کششی است. چابک سریع و باکیفیت پاسخ می‌دهد و زیرمجموعه‌ی انعطاف‌پذیر است. FMS با CNC، جابه‌جایی مواد و کنترل مرکزی به تغییرات واکنش نشان می‌دهد. انبوه تیراژ بالا و تنوع کم دارد، یکنواخت نرخ ثابت، و پیوسته بدون توقف کار می‌کند. در حالت کلی و درازمدت، کششی از فشاری بهتر است.</p>
+</div>
+
+<h3>کارهای این هفته</h3>
+<ul class="check">
+  <li>تعریف هر هفت سیستم را در یک جمله از حفظ بنویسید.</li>
+  <li>جدول کششی / فشاری را بدون نگاه بازسازی کنید.</li>
+  <li>رابطه‌ی ناب و JIT، و رابطه‌ی انعطاف‌پذیر و چابک را برای خودتان توضیح دهید.</li>
+  <li>برای هر سیستم یک مثال از صنعت پیدا کنید.</li>
+</ul>
+
+<footer>ساخته‌شده با کمک هوش مصنوعی از متن جلسه‌ی ۳ · بخش‌های «🤖 پیش‌نگاه» در کلاس گفته نشده‌اند · مخزن مطالعه‌ی ارشد</footer>
+</main>
+</body>
+</html>
