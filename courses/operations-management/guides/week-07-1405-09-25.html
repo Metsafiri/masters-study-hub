@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای مطالعه — مدیریت عملیات، جلسه ۷</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  :root { --bg: #F7F5F0; --ink: #1F2A44; --muted: #6B7489; --accent: #C8772E; --line: #E4E0D6; --card: #fff; --ok: #1F883D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9; font-size: 17px; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 26px; }
+  header small { color: var(--muted); display: block; }
+  h1 { font-size: 1.75rem; margin: .2em 0; line-height: 1.5; }
+  h2 { font-size: 1.3rem; margin: 2.2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--accent); margin-left: .35em; }
+  h3 { font-size: 1.08rem; margin: 1.4em 0 .3em; }
+  a { color: #2457A6; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: system-ui, sans-serif; font-size: .92em; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 14px 0; }
+  .lead { font-size: 1.05rem; }
+  .toc ol { margin: 0; padding-right: 1.3em; list-style: persian; }
+  .key { background: #FFF6EC; border-right: 5px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .warn { background: #FDEDEC; border-right: 5px solid #B3261E; border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .ai { background: #EEF2FA; border-right: 5px solid #5B7BC0; border-radius: 10px; padding: 10px 16px; margin: 14px 0; font-size: .94rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 12px; text-align: right; vertical-align: top; }
+  th { background: #EFEBE2; }
+  .steps { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps li { counter-increment: t; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; position: relative; padding-right: 54px; }
+  .steps li::before { content: counter(t, persian); position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .9rem; font-weight: 700; }
+  .steps li > b:first-child { display: block; }
+  .steps span.d { color: var(--muted); font-size: .93rem; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 12px 0; }
+  .chain span { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+  .chain i { color: var(--accent); font-style: normal; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .grid2 .card { margin: 0; }
+  .grid2 .card > b:first-child { display: block; color: var(--accent); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details summary::marker { color: var(--accent); }
+  details[open] summary { margin-bottom: 6px; }
+  details .ans { color: var(--ok); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li::before { content: "☐ "; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 560px) { body { font-size: 16px; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <small>مدیریت عملیات <span class="en">(Production &amp; Operations Management)</span> · جلسه ۷ · ۱۴۰۵/۰۹/۲۵</small>
+  <h1>📘 راهنمای مطالعه‌ی جلسه‌ی هفتم: چهار حوزه‌ی تصمیم با جزئیات، اهمیت مدیریت تولید، گسسته و پیوسته</h1>
+</header>
+
+<p class="lead">این جلسه از جزوه جلو نرفت؛ استاد <b>توضیح‌های تکمیلی</b> مباحث قبل را داد: چهار حوزه‌ای که مدیریت تولید در آن‌ها به تصمیم‌گیری کمک می‌کند (این بار با جزئیات)، <b>استانداردهای کیفیت</b>، <b>پنج دلیل اهمیت مدیریت تولید</b>، و تقسیم سیستم‌های تولید به <b>گسسته و پیوسته</b>.</p>
+
+<div class="warn">📌 <b>برای امتحان مهم است:</b> استاد گفت این توضیح‌ها <b>در فایل جزوه نیست</b> و <b>از همین مطالب در امتحان سؤال می‌آید</b>. امتحان بر اساس نکته‌های گفته‌شده سر کلاس است و سخت نخواهد بود.</div>
+
+<nav class="card toc" aria-label="فهرست مطالب">
+  <b>فهرست مطالب</b>
+  <ol>
+    <li><a href="#review">مرور: 5M و وظیفه‌ی مدیریت تولید</a></li>
+    <li><a href="#planning">حوزه‌ی ۱: برنامه‌ریزی تولید</a></li>
+    <li><a href="#control">حوزه‌ی ۲: کنترل تولید</a></li>
+    <li><a href="#iso">استانداردهای کیفیت</a></li>
+    <li><a href="#improve">حوزه‌ی ۳: بهبود فرایندها</a></li>
+    <li><a href="#maint">حوزه‌ی ۴: نگهداری دستگاه‌ها (OEE)</a></li>
+    <li><a href="#why">پنج دلیل اهمیت مدیریت تولید</a></li>
+    <li><a href="#discrete">گسسته و پیوسته</a></li>
+    <li><a href="#mistakes">اشتباه‌های رایج</a></li>
+    <li><a href="#quiz">خودآزمایی</a></li>
+    <li><a href="#summary">جمع‌بندی</a></li>
+  </ol>
+</nav>
+
+<h2 id="review"><span class="n">۱</span>مرور: 5M و وظیفه‌ی مدیریت تولید</h2>
+<p><b>پنج عامل مهم تولید (5M):</b> نیروی انسانی <span class="en">(Man)</span>، ماشین‌آلات <span class="en">(Machine)</span>، روش <span class="en">(Method)</span>، مواد اولیه <span class="en">(Material)</span>، پول <span class="en">(Money)</span>.</p>
+<div class="key">📝 <b>وظیفه‌ی اصلی مدیریت تولید:</b> هماهنگی بین 5M، به همراه <b>مدیریت مؤثر و مداوم فرایندها</b>. اگر فرایندها مؤثر و دقیق باشند، <b>هزینه‌ها کاهش</b> و <b>سودآوری افزایش</b> پیدا می‌کند.</div>
+<p>مدیریت تولید در <b>چهار حوزه‌ی اصلی</b> به تصمیم‌گیری برای فرایندهای کسب‌وکار کمک می‌کند:</p>
+<div class="chain" aria-label="چهار حوزه">
+  <span>برنامه‌ریزی تولید</span><i>←</i><span>کنترل تولید</span><i>←</i><span>بهبود فرایندها</span><i>←</i><span>نگهداری دستگاه‌ها</span>
+</div>
+
+<h2 id="planning"><span class="n">۲</span>حوزه‌ی ۱: برنامه‌ریزی تولید</h2>
+<ul>
+  <li>مرحله‌ی برنامه‌ریزی تولید <b>پس از تعریف MPS</b> آغاز می‌شود.</li>
+  <li>در این مرحله <b>مدیر تولید</b> تصمیم می‌گیرد: <b>چه زمانی</b> (کی)، <b>در چه مکانی</b> (کجا) و <b>چگونه</b> تولید کند.</li>
+</ul>
+<div class="warn">⚠️ <b>MPS مخفف چیست؟</b> در کلاس بعد از بحث، جواب <b>«سیستم برنامه‌ریزی تولید»</b> <span class="en">(Manufacturing Planning System)</span> پذیرفته شد. ولی در کتاب‌های مدیریت عملیات (از جمله کتاب مرجع هایزر و رندر) MPS معمولاً <b>«برنامه‌ی جامع تولید»</b> <span class="en">(Master Production Schedule)</span> است؛ یکی از دانشجوها هم همین را گفت. <b>(گفته‌نشده در کلاس)</b> اگر در امتحان آمد، بهتر است از استاد بپرسید کدام را می‌خواهد، یا هر دو را بنویسید.</div>
+<div class="key">💡 <b>برنامه‌ریزی تولید برای محصولات مختلف، متفاوت است.</b> چرا؟ چون شرایط تولید هر محصول فرق دارد: <b>سرعت ماشین‌آلات</b> و <b>مواد اولیه</b> برای محصولات متنوع متفاوت است، پس برنامه‌ریزی متفاوتی می‌خواهد.</div>
+
+<h2 id="control"><span class="n">۳</span>حوزه‌ی ۲: کنترل تولید</h2>
+<p>مدیران <b>پس از برنامه‌ریزی تولید</b> باید به <b>کنترل تولید</b> بپردازند. کنترل تولید یعنی:</p>
+<ol class="steps">
+  <li><b>اجرای استانداردهای کنترل کیفیت</b></li>
+  <li><b>پایش سرعت تولید</b> (پایش یعنی اندازه‌گیری)</li>
+  <li><b>بررسی فشار به منابع تولید</b></li>
+</ol>
+<div class="key">📝 <b>کنترل تولید، بخش بنیادین طراحی ویژگی‌ها</b> در نظر گرفته می‌شود؛ یعنی <b>هر بخشی از طراحی</b> را که در نظر بگیریم، باید <b>کنترلش</b> را هم در نظر بگیریم.</div>
+
+<h2 id="iso"><span class="n">۴</span>استانداردهای کیفیت</h2>
+<table>
+  <tr><th>استاندارد</th><th>حوزه</th></tr>
+  <tr><td><b>ISO 9001</b></td><td>مدیریت کیفیت، عمومی؛ <b>پایه‌ی همه‌ی استانداردها</b></td></tr>
+  <tr><td><b>ISO 14001</b></td><td>محیط زیست</td></tr>
+  <tr><td><b>ISO 45001</b></td><td>ایمنی و بهداشت شغلی (جایگزین OHSAS 18001)</td></tr>
+  <tr><td><b>ISO 50001</b></td><td>مدیریت انرژی</td></tr>
+  <tr><td><b>ISO/IEC 17025</b></td><td>کالیبراسیون و اندازه‌گیری</td></tr>
+  <tr><td>ISO/TS (IATF) 16949</td><td>خودروسازی</td></tr>
+  <tr><td>AS/EN 9100</td><td>صنایع هوایی</td></tr>
+  <tr><td>ISO 55000</td><td>مدیریت دارایی‌های فیزیکی</td></tr>
+</table>
+<ul>
+  <li>استاد گفت دانستن <b>چهار پنج استاندارد اول</b> کافی است؛ بقیه یا تخصصی‌اند یا به کار ما نمی‌آیند.</li>
+  <li>این استانداردها <b>وجه مشترک زیادی</b> دارند؛ حدود ۸۰ تا ۹۰ درصد بندها و الزاماتشان شبیه هم است و فقط چند بند اضافه دارند.</li>
+  <li>هر استاندارد یک <b>چک‌لیست</b> دارد که بر اساس آن ممیزی می‌شود. وقتی چک‌لیست رعایت نشود، مشکلاتی مثل خرابی جدی تجهیزات حیاتی پیش می‌آید.</li>
+</ul>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): در جدول، اسم استانداردهای خودرو و هوایی از روی صدای کلاس به شکل رایجشان نوشته شده است: «ایزوتی‌اس» همان ISO/TS 16949 است که حالا IATF 16949 نام دارد، و استاندارد هوایی AS9100 (در اروپا EN 9100) است.</div>
+
+<h2 id="improve"><span class="n">۵</span>حوزه‌ی ۳: بهبود فرایندها</h2>
+<p>بهبود فرایندها در کسب‌وکار و فناوری با روش‌هایی مثل <b>تولید ناب</b> <span class="en">(Lean Production)</span> و <b>شش سیگما</b> <span class="en">(Six Sigma)</span> که بر <b>تحلیل‌های آماری</b> تکیه دارد، اتفاق می‌افتد.</p>
+<ul>
+  <li>تولید ناب اتلاف و ضایعاتش صفر است؛ یعنی فرایندها درست کار می‌کنند.</li>
+  <li>شش سیگما: ±۳σ در توزیع نرمال، خطا حدود ۰٫۲۷٪، یعنی تولید تحت کنترل است.</li>
+</ul>
+<div class="chain" aria-label="اثر بهبود فرایند">
+  <span>بهبود فرایند</span><i>←</i><span>تولید و خروجی ↑</span><i>←</i><span>بهره‌وری و راندمان ↑</span><i>←</i><span>درآمد و سود ↑</span><i>←</i><span><b>بقای کسب‌وکار</b></span>
+</div>
+
+<h2 id="maint"><span class="n">۶</span>حوزه‌ی ۴: نگهداری دستگاه‌ها (OEE)</h2>
+<p>مفهوم کلیدی: <b>اثربخشی کلی تجهیزات</b> <span class="en">(OEE: Overall Equipment Effectiveness)</span>.</p>
+<ul>
+  <li>برای داشتن <b>فرایندهای بهینه</b>، به نگهداری از دستگاه‌ها نیاز داریم.</li>
+  <li><b>عملکرد درست تجهیزات</b> و دستگاه‌ها در <b>حفظ بهره‌وری</b> آن‌ها اثر دارد.</li>
+  <li><b>هزینه‌ی نگهداری ماشین‌آلات در قیمت نهایی محصول</b> اثر دارد و در آن دیده می‌شود.</li>
+</ul>
+
+<h2 id="why"><span class="n">۷</span>پنج دلیل اهمیت مدیریت تولید</h2>
+<ol class="steps">
+  <li><b>کاهش هزینه‌های تولید</b><span class="d">«سود بیشتر» و «درآمد بیشتر» هم در همین دسته است؛ استاد عبارت را به «کاهش هزینه» تغییر داد.</span></li>
+  <li><b>تقویت رقابت‌پذیری</b></li>
+  <li><b>رساندن سازمان به اهدافش</b><span class="d">چون «مدیریت» هم برنامه‌ریزی دارد و هم کنترل؛ سازمان را به اهدافی که از قبل تعریف شده می‌رساند.</span></li>
+  <li><b>بهبود تصویر برند</b><span class="d">وقتی محصول با کیفیت ثابت و سر وقت به مشتری برسد، اعتمادش به برند بیشتر می‌شود.</span></li>
+  <li><b>بهینه‌سازی استفاده از مواد اولیه</b></li>
+</ol>
+<p>بقیه‌ی جواب‌ها در یکی از همین پنج دسته جا می‌گیرند. مدیریت تولید برای <b>کنترل موجودی</b> هم بسیار مؤثر است، چون تولید و موجودی به هم مرتبط‌اند.</p>
+
+<h2 id="discrete"><span class="n">۸</span>گسسته و پیوسته</h2>
+<p>از زاویه‌ای دیگر، سیستم‌های تولید <b>دو دسته‌اند</b>:</p>
+<div class="grid2">
+  <div class="card"><b>گسسته</b>تولید <b>قسمت به قسمت</b> (پارت به پارت)؛ مثلاً یک دسته پیچ و مهره تولید می‌شود، بعد <b>Setup</b> دستگاه عوض می‌شود و چیز دیگری تولید می‌شود. مثال: <b>خودروسازی</b>.<br><br><b>سه نوع دارد:</b><br>۱. کارگاهی یا <b>سفارشی</b><br>۲. <b>انبوه</b><br>۳. <b>دسته‌ای</b></div>
+  <div class="card"><b>پیوسته</b><span class="en">Continuous Flow Manufacturing / Continuous Process Industries</span><br>«جریان پیوسته» هم گفته می‌شود.<br><br><b>تعریف:</b> یک یا چند نوع مادّه‌ی اولیه با <b>عبور نوبتی از ماشین‌آلات</b> به محصول تبدیل می‌شود.<br><br><b>مثال‌ها:</b> پتروشیمی، سیمان، پالایشگاه، روغن نباتی، شیر.</div>
+</div>
+<h3>سه ویژگی سیستم تولید پیوسته</h3>
+<ol class="steps">
+  <li><b>کنترلش سخت نیست.</b></li>
+  <li><b>کاملاً مکانیکی و اتومات است.</b><span class="d">استاد این را به جای «وابستگی کم به انسان» پیشنهاد کرد؛ یعنی انسان در آن دخالت ندارد.</span></li>
+  <li><b>تمامی عوامل توسط بخش مهندسی انجام می‌شود.</b></li>
+</ol>
+<p><b>جلسه‌ی بعد:</b> فرق <b>اتوماسیون</b> و <b>مکانیزاسیون</b>، که گاهی به‌جای هم به کار می‌روند.</p>
+
+<h2 id="mistakes"><span class="n">۹</span>اشتباه‌های رایج</h2>
+<ul>
+  <li><b>«برنامه‌ریزی تولید برای همه‌ی محصولات یکسان است.»</b> نه؛ چون سرعت ماشین‌آلات و مواد اولیه فرق دارد، برنامه‌ریزی هم فرق می‌کند.</li>
+  <li><b>«کنترل تولید قبل از برنامه‌ریزی است.»</b> نه؛ بعد از برنامه‌ریزی تولید.</li>
+  <li><b>«ISO 14001 استاندارد عمومی کیفیت است.»</b> نه؛ عمومی و پایه ISO 9001 است؛ 14001 برای محیط زیست است.</li>
+  <li><b>«هزینه‌ی نگهداری دستگاه ربطی به قیمت محصول ندارد.»</b> دارد؛ در قیمت نهایی دیده می‌شود.</li>
+  <li><b>«تولید پیوسته وابستگی کمی به انسان دارد.»</b> بهتر است بگویید <b>کاملاً مکانیکی و اتومات</b> است.</li>
+  <li><b>«تولید دسته‌ای جزو تولید پیوسته است.»</b> نه؛ جزو گسسته است.</li>
+</ul>
+
+<h2 id="quiz"><span class="n">۱۰</span>خودآزمایی</h2>
+<details><summary>۱. وظیفه‌ی اصلی مدیریت تولید چیست و نتیجه‌ی آن چه می‌شود؟</summary>
+  <p class="ans">هماهنگی بین 5M به همراه مدیریت مؤثر و مداوم فرایندها؛ نتیجه: کاهش هزینه و افزایش سودآوری.</p></details>
+<details><summary>۲. برنامه‌ریزی تولید پس از چه آغاز می‌شود و مدیر تولید در آن به چه سؤال‌هایی جواب می‌دهد؟</summary>
+  <p class="ans">پس از تعریف MPS؛ چه زمانی، در چه مکانی و چگونه تولید شود.</p></details>
+<details><summary>۳. چرا برنامه‌ریزی تولید برای محصولات مختلف فرق دارد؟</summary>
+  <p class="ans">چون شرایط تولید هر محصول متفاوت است؛ سرعت ماشین‌آلات و مواد اولیه برای محصولات متنوع فرق دارد.</p></details>
+<details><summary>۴. کنترل تولید شامل چه کارهایی است؟</summary>
+  <p class="ans">اجرای استانداردهای کنترل کیفیت، پایش سرعت تولید، و بررسی فشار به منابع تولید.</p></details>
+<details><summary>۵. «کنترل تولید بخش بنیادین طراحی ویژگی‌هاست» یعنی چه؟</summary>
+  <p class="ans">هر بخشی از طراحی را که در نظر بگیریم، باید کنترل آن را هم در نظر بگیریم.</p></details>
+<details><summary>۶. ISO 9001، 14001، 45001 و 17025 هر کدام برای چیست؟</summary>
+  <p class="ans">9001: کیفیت عمومی (پایه‌ی همه)؛ 14001: محیط زیست؛ 45001: ایمنی و بهداشت شغلی؛ 17025: کالیبراسیون.</p></details>
+<details><summary>۷. بهبود فرایندها با چه روش‌هایی انجام می‌شود و در نهایت به چه منجر می‌شود؟</summary>
+  <p class="ans">تولید ناب و شش سیگما (تحلیل آماری)؛ به افزایش خروجی، بهره‌وری، درآمد و سود، و در نهایت بقای کسب‌وکار.</p></details>
+<details><summary>۸. سه نکته‌ی کلاس درباره‌ی نگهداری دستگاه‌ها را بنویسید.</summary>
+  <p class="ans">برای فرایند بهینه لازم است؛ عملکرد درست تجهیزات بر حفظ بهره‌وری اثر دارد؛ هزینه‌ی نگهداری در قیمت نهایی محصول اثر دارد.</p></details>
+<details><summary>۹. پنج دلیل اهمیت مدیریت تولید را نام ببرید.</summary>
+  <p class="ans">کاهش هزینه‌های تولید، تقویت رقابت‌پذیری، رساندن سازمان به اهدافش، بهبود تصویر برند، بهینه‌سازی استفاده از مواد اولیه.</p></details>
+<details><summary>۱۰. سیستم تولید گسسته شامل کدام سه نوع است؟ یک مثال بزنید.</summary>
+  <p class="ans">کارگاهی یا سفارشی، انبوه، دسته‌ای. مثال: خودروسازی.</p></details>
+<details><summary>۱۱. سیستم تولید پیوسته را تعریف کنید و سه مثال بزنید.</summary>
+  <p class="ans">یک یا چند ماده‌ی اولیه با عبور نوبتی از ماشین‌آلات به محصول تبدیل می‌شود. مثال: پتروشیمی، سیمان، پالایشگاه (یا روغن نباتی، شیر).</p></details>
+<details><summary>۱۲. سه ویژگی سیستم تولید پیوسته کدام‌اند؟</summary>
+  <p class="ans">کنترلش سخت نیست؛ کاملاً مکانیکی و اتومات است؛ تمامی عوامل توسط بخش مهندسی انجام می‌شود.</p></details>
+
+<h2 id="summary"><span class="n">۱۱</span>جمع‌بندی</h2>
+<div class="card">
+  <p>مدیریت تولید با هماهنگی بین 5M و مدیریت مؤثر فرایندها هزینه را کم و سود را زیاد می‌کند، و در چهار حوزه به تصمیم‌گیری کمک می‌کند. برنامه‌ریزی تولید پس از MPS آغاز می‌شود، کی، کجا و چگونه را تعیین می‌کند و برای هر محصول فرق دارد. کنترل تولید بعد از برنامه‌ریزی است: اجرای استانداردهای کیفیت (پایه ISO 9001)، پایش سرعت تولید و فشار به منابع؛ و هر بخش از طراحی باید کنترل خودش را داشته باشد. بهبود فرایندها با ناب و شش سیگما به بقای کسب‌وکار می‌رسد. نگهداری دستگاه‌ها (OEE) برای فرایند بهینه لازم است و هزینه‌اش در قیمت محصول اثر دارد. مدیریت تولید به پنج دلیل مهم است: کاهش هزینه، رقابت‌پذیری، رسیدن به اهداف، تصویر برند و بهینه‌سازی مواد. سیستم‌های تولید گسسته (کارگاهی یا سفارشی، انبوه، دسته‌ای) یا پیوسته‌اند؛ پیوسته کنترل ساده دارد، کاملاً اتومات است و همه‌ی عواملش با بخش مهندسی است.</p>
+</div>
+
+<h3>کارهای این هفته</h3>
+<ul class="check">
+  <li>چهار حوزه‌ی تصمیم را با توضیح هر کدام از حفظ بنویسید.</li>
+  <li>پنج دلیل اهمیت مدیریت تولید را حفظ کنید.</li>
+  <li>پنج استاندارد اصلی (9001، 14001، 45001، 50001، 17025) و حوزه‌ی هر کدام را مرور کنید.</li>
+  <li>جدول گسسته و پیوسته را بدون نگاه بازسازی کنید.</li>
+  <li>درباره‌ی مخفف MPS از استاد بپرسید.</li>
+  <li>برای جلسه‌ی بعد: فرق اتوماسیون و مکانیزاسیون.</li>
+</ul>
+
+<footer>ساخته‌شده با کمک هوش مصنوعی از متن جلسه‌ی ۷ · بخش‌های «🤖 پیش‌نگاه» و هشدارهای «گفته‌نشده در کلاس» در کلاس گفته نشده‌اند · مخزن مطالعه‌ی ارشد</footer>
+</main>
+</body>
+</html>
