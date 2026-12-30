@@ -48,10 +48,10 @@ courses/
 
 | پوشه | چه چیزی داخلش می‌گذاریم | نام فایل نمونه | پرامپت |
 |------|------------------------|---------------|--------|
-| `lectures/` | یادداشت کامل یک جلسه | `week-03-1405-09-25.md` | [07](../prompts/07-lecture-notes.md) |
+| `lectures/` | یادداشت کامل یک جلسه — متن یا **PDF** | `week-03-1405-09-25.md` یا `week-03-1405-09-25.pdf` | [07](../prompts/07-lecture-notes.md) |
 | `briefs/` | خلاصه‌ی یک‌صفحه‌ای جلسه — متن یا **PDF** | `week-03-1405-09-25.md` یا `week-03-1405-09-25.pdf` | [01](../prompts/01-brief.md) |
 | `podcasts/` | 🎧 پادکست Audio Overview از NotebookLM | `week-03-1405-09-25.mp3` | [بخش ۵ب](#۵ب-پادکست-و-خلاصه‌ی-pdf) |
-| `guides/` | 📘 راهنمای مطالعه‌ی تعاملی (صفحه‌ی **HTML**) | `week-03-1405-09-25.html` | [۵ب](#-راهنمای-مطالعه‌ی-html) / [10](../prompts/10-html-guide.md) |
+| `guides/` | 📘 راهنمای مطالعه‌ی تعاملی (صفحه‌ی **HTML**)، و اگر خواستید نسخه‌ی چاپی **PDF** با همان نام | `week-03-1405-09-25.html` (+ `.pdf`) | [۵ب](#-راهنمای-مطالعه‌ی-html) / [10](../prompts/10-html-guide.md) |
 | `mindmaps/` | نقشه‌ی ذهنی — **تصویر NotebookLM (PNG)**، تعاملی (HTML) یا Mermaid | `week-03-1405-09-25.png`، `week-03-1405-09-25.html` یا `week-03-1405-09-25.md` | [۵ب](#۵ب-پادکست-و-خلاصه‌ی-pdf) / [08](../prompts/08-html-mindmap.md) / [02](../prompts/02-mindmap.md) |
 | `quizzes/` | نمونه سؤال با پاسخ | `week-03-1405-09-25.md` | [03](../prompts/03-quiz.md) |
 | `flashcards/` | فلش‌کارت | `week-03-1405-09-25.md` | [04](../prompts/04-flashcards.md) |

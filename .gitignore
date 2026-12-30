@@ -22,6 +22,8 @@ _private/
 !courses/*/briefs/*.pdf
 !courses/*/exam-prep/*.pdf
 !courses/*/assignments/*.pdf
+!courses/*/guides/*.pdf
+!courses/*/lectures/*.pdf
 !courses/*/podcasts/*.mp3
 !courses/*/podcasts/*.m4a
 

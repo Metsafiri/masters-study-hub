@@ -33,10 +33,10 @@
 courses/<نام-درس>/
 ├── README.md        ← معرفی درس، استاد، منابع، برنامه‌ی جلسات
 ├── sources.md       ← فهرست منابع (لینک، نه فایل!)
-├── lectures/        ← یادداشت هر جلسه  (week-01-1405-09-11.md, week-02-1405-09-18.md …)
+├── lectures/        ← یادداشت هر جلسه (md یا pdf)  (week-01-1405-09-11.md, week-02-1405-09-18.pdf …)
 ├── briefs/          ← خلاصه‌ی یک‌صفحه‌ای هر جلسه/فصل (md یا pdf)
 ├── podcasts/        ← پادکست Audio Overview از NotebookLM (mp3)
-├── guides/          ← راهنمای مطالعه‌ی تعاملی هر جلسه (html)
+├── guides/          ← راهنمای مطالعه‌ی تعاملی هر جلسه (html، و نسخه‌ی چاپی pdf)
 ├── mindmaps/        ← نقشه‌ی ذهنی: تصویر NotebookLM (png)، تعاملی (html) یا Mermaid (md)
 ├── quizzes/         ← نمونه سؤال تستی و تشریحی + پاسخ
 ├── flashcards/      ← فلش‌کارت (قابل وارد کردن در Anki)
