@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای مطالعه — مدیریت عملیات، جلسه ۵</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  :root { --bg: #F7F5F0; --ink: #1F2A44; --muted: #6B7489; --accent: #C8772E; --line: #E4E0D6; --card: #fff; --ok: #1F883D; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Vazirmatn, Tahoma, sans-serif; line-height: 1.9; font-size: 17px; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 80px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 26px; }
+  header small { color: var(--muted); display: block; }
+  h1 { font-size: 1.75rem; margin: .2em 0; line-height: 1.5; }
+  h2 { font-size: 1.3rem; margin: 2.2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+  h2 .n { color: var(--accent); margin-left: .35em; }
+  h3 { font-size: 1.08rem; margin: 1.4em 0 .3em; }
+  a { color: #2457A6; }
+  .en { direction: ltr; unicode-bidi: isolate; font-family: system-ui, sans-serif; font-size: .92em; color: var(--muted); }
+  .formula { direction: ltr; unicode-bidi: isolate; display: block; text-align: center; font-family: system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; margin: 10px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 14px 0; }
+  .lead { font-size: 1.05rem; }
+  .toc ol { margin: 0; padding-right: 1.3em; list-style: persian; }
+  .key { background: #FFF6EC; border-right: 5px solid var(--accent); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  .ai { background: #EEF2FA; border-right: 5px solid #5B7BC0; border-radius: 10px; padding: 10px 16px; margin: 14px 0; font-size: .94rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: .95rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px 12px; text-align: right; vertical-align: top; }
+  th { background: #EFEBE2; }
+  .steps { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps li { counter-increment: t; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; position: relative; padding-right: 54px; }
+  .steps li::before { content: counter(t, persian); position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .9rem; font-weight: 700; }
+  .steps b { display: block; }
+  .steps span.d { color: var(--muted); font-size: .93rem; }
+  .chain { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 12px 0; }
+  .chain span { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; font-weight: 700; }
+  .chain i { color: var(--accent); font-style: normal; font-weight: 700; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .grid3 .card { margin: 0; text-align: center; }
+  .grid3 b { display: block; color: var(--accent); font-size: 1.05rem; }
+  .grid3 .neg b { color: #B3261E; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .grid2 .card { margin: 0; }
+  .grid2 b { display: block; color: var(--accent); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 10px 0; }
+  details summary { cursor: pointer; font-weight: 700; }
+  details summary::marker { color: var(--accent); }
+  details[open] summary { margin-bottom: 6px; }
+  details .ans { color: var(--ok); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li::before { content: "☐ "; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 50px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 560px) { body { font-size: 16px; } th, td { padding: 7px 8px; } }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <small>مدیریت عملیات <span class="en">(Production &amp; Operations Management)</span> · جلسه ۵ · ۱۴۰۵/۰۹/۱۱</small>
+  <h1>📘 راهنمای مطالعه‌ی جلسه‌ی پنجم: استراتژی عملیات، طراحی محصول، فرایند و هزینه</h1>
+</header>
+
+<p class="lead">این جلسه از اسلایدهای درس جلو رفت و چند مبحث را پشت سر هم پوشش داد: <b>استراتژی عملیات</b> و پنج معیار رقابت، <b>مراحل تدوین</b> آن با یک مثال دو بازاری، <b>طراحی محصول</b> و مدیریت تغییرات مهندسی، <b>طبقه‌بندی فرایندها</b> و انتخاب فناوری، <b>تحلیل هزینه و حجم</b>، و مقدمه‌ی <b>چیدمان</b>. استاد گفت اسلایدها فقط چارچوب کلی است و توضیح‌های کلاس را باید یادداشت کرد.</p>
+
+<nav class="card toc" aria-label="فهرست مطالب">
+  <b>فهرست مطالب</b>
+  <ol>
+    <li><a href="#strategy">استراتژی عملیات و پنج معیار رقابت</a></li>
+    <li><a href="#match">تطابق اولویت مشتری با طراحی عملیات</a></li>
+    <li><a href="#steps">شش مرحله‌ی تدوین استراتژی عملیات</a></li>
+    <li><a href="#example">مثال: یک کارخانه، دو بازار</a></li>
+    <li><a href="#indexes">شاخص مثبت و منفی</a></li>
+    <li><a href="#design">طراحی محصول و نقش عملیات</a></li>
+    <li><a href="#change">مدیریت تغییرات مهندسی</a></li>
+    <li><a href="#process">طبقه‌بندی فرایندها و انتخاب فناوری</a></li>
+    <li><a href="#cost">تحلیل هزینه و حجم</a></li>
+    <li><a href="#layout">چیدمان: مقدمه</a></li>
+    <li><a href="#mistakes">اشتباه‌های رایج</a></li>
+    <li><a href="#quiz">خودآزمایی</a></li>
+    <li><a href="#summary">جمع‌بندی</a></li>
+  </ol>
+</nav>
+
+<h2 id="strategy"><span class="n">۱</span>استراتژی عملیات و پنج معیار رقابت</h2>
+<div class="key">📝 <b>استراتژی عملیات</b> یعنی اینکه یک سازمان یا شرکت چگونه از <b>قابلیت‌ها و توانمندی‌های عملیاتی</b> خودش استفاده کند تا به <b>مزیت رقابتی</b> برسد.</div>
+<h3>پنج معیار (مزیت) رقابت</h3>
+<div class="grid3">
+  <div class="card neg"><b>هزینه ↓</b><span class="en">Cost</span><br>کمترین</div>
+  <div class="card"><b>کیفیت ↑</b><span class="en">Quality</span></div>
+  <div class="card"><b>سرعت ↑</b><span class="en">Speed</span><br>سرعت تحویل</div>
+  <div class="card"><b>قابلیت اطمینان ↑</b><span class="en">Reliability</span></div>
+  <div class="card"><b>انعطاف‌پذیری ↑</b><span class="en">Flexibility</span></div>
+</div>
+<ul>
+  <li>همه <b>افزایشی</b> هستند، <b>به‌جز هزینه</b> که <b>کاهشی</b> است؛ جنس هزینه با بقیه فرق دارد.</li>
+  <li>قابلیت اطمینان یعنی سطح اطمینان بالاتر؛ در آمار همان <span class="en">1 − α</span>، یعنی فاصله‌ی اطمینان.</li>
+</ul>
+<div class="key">🔗 <b>شرط رسیدن به این پنج معیار:</b> برنامه‌های عملیاتی باید <b>در راستای استراتژی و برنامه‌های کسب‌وکار</b> باشند. اگر همخوان باشند، به هر پنج معیار به بهترین شکل می‌رسیم؛ و اگر به آن‌ها رسیدیم، یعنی برنامه‌ی عملیات درست اجرا شده است.</div>
+
+<h2 id="match"><span class="n">۲</span>تطابق اولویت مشتری با طراحی عملیات</h2>
+<p>بین اولویت مشتری و طراحی عملیات باید <b>تطابق</b> <span class="en">(compliance)</span> باشد:</p>
+<table>
+  <tr><th>اگر مشتری برای این ارزش قائل است…</th><th>عملیات باید…</th></tr>
+  <tr><td><b>تحویل سریع</b></td><td>روی <b>سرعت</b> و <b>قابلیت اطمینان</b> تمرکز کند</td></tr>
+  <tr><td><b>قیمت</b></td><td><b>هزینه‌محور</b> طراحی شود</td></tr>
+</table>
+<p>در عمل تولیدکننده (که نقش طراح را هم دارد) هر پنج معیار را با هم می‌سنجد: هزینه کمترین، و کیفیت، سرعت و اطمینان بیشترین.</p>
+
+<h2 id="steps"><span class="n">۳</span>شش مرحله‌ی تدوین استراتژی عملیات</h2>
+<p>تدوین یعنی نوشتن برنامه، در یک چارچوب <span class="en">(framework)</span>:</p>
+<ol class="steps">
+  <li><b>تحلیل مشتری و بازار</b><span class="d">نظر مشتری (مثلاً آیا به‌موقع تحویل شد)؛ کشش بازار برای آن کالا، سهم بازار، قدرت نفوذ.</span></li>
+  <li><b>تحلیل داخلی عملیات</b><span class="d">منابعی که باید اختصاص دهیم، محدودیت‌ها <span class="en">(limitations)</span>، و قابلیت‌ها و توانمندی‌های عملیاتی.</span></li>
+  <li><b>تعیین اولویت‌ها و اهداف</b><span class="d">هر برنامه یک هدف را دنبال می‌کند.</span></li>
+  <li><b>طراحی سیستم مطابق اهداف</b><span class="d">برنامه‌ها با اهداف همخوان و در یک راستا باشند.</span></li>
+  <li><b>تعریف معیار و شاخص <span class="en">(criteria)</span> و پایش</b><span class="d">اندازه‌گیری عملکرد بر اساس آن‌ها.</span></li>
+  <li><b>بهبود مستمر</b><span class="d">به‌صورت دائم.</span></li>
+</ol>
+<p><b>شاخص کنترلی</b> هم می‌توان داشت، ولی جزو شاخص‌های اصلی نیست؛ به‌عنوان شاخص کمکی <span class="en">(auxiliary)</span> از آن استفاده می‌شود.</p>
+
+<h2 id="example"><span class="n">۴</span>مثال: یک کارخانه، دو بازار</h2>
+<table>
+  <tr><th></th><th>بازار A: حساس به <b>قیمت</b></th><th>بازار B: حساس به <b>زمان تحویل</b></th></tr>
+  <tr><th>استراتژی</th><td>
+    • <b>بهینه‌سازی هزینه</b> تا قیمت به کمترین حد برسد<br>
+    • <b>کاهش ضایعات و دورریز</b><br>
+    • بدون دوباره‌کاری <span class="en">(rework)</span>؛ قیمت پایین بیاید ولی <b>کیفیت بالا بماند</b></td>
+    <td>
+    • <b>کاهش زمان تنظیم</b> <span class="en">(Setup)</span>، یعنی زمان نصب و راه‌اندازی<br>
+    • <b>سرمایه‌گذاری در برنامه‌ریزی دقیق و منظم</b><br>
+    • <b>انبار و ذخیره‌ی مواد ضروری و کلیدی</b></td></tr>
+</table>
+<div class="key">💡 یک کارخانه می‌تواند برای دو بازار مختلف <b>دو برنامه‌ی عملیاتی متفاوت</b> داشته باشد.</div>
+
+<h2 id="indexes"><span class="n">۵</span>شاخص مثبت و منفی</h2>
+<ul>
+  <li><b>شاخص منفی</b> (مثل هزینه و قیمت، و زمان تحویل): هرچه <b>کمتر</b> بهتر.</li>
+  <li><b>شاخص مثبت</b> (کیفیت، سرعت، قابلیت اطمینان، انعطاف‌پذیری): هرچه <b>بیشتر</b> بهتر.</li>
+  <li><b>تضاد قیمت و انعطاف‌پذیری:</b> برای کم کردن قیمت باید تیراژ را بالا برد؛ تیراژ که بالا برود <b>تنوع</b> و <b>انعطاف‌پذیری</b> پایین می‌آید. پس این دو با هم در تضادند.</li>
+  <li>قیمت پایین به‌تنهایی کافی نیست؛ <b>کیفیت هم باید بالا باشد</b> تا رضایت مشتری بالا برود. (کالاهای لوکس و عتیقه حساب جدایی دارند؛ بحث ما کالاهای عمومی است.)</li>
+</ul>
+<h3>اشاره به تصمیم‌گیری چندمعیاره <span class="en">(MCDM)</span></h3>
+<p>درسی جدا که دو شاخه دارد: <b>MADM</b> (چندشاخصه، بر پایه‌ی ماتریس) و <b>MODM</b> (چندهدفه، بر پایه‌ی تابع هدف؛ از نظر ریاضی دقیق‌تر و در مقاله‌ها رایج‌تر). در آن، اول همه‌ی شاخص‌ها را <b>هم‌جهت</b> می‌کنیم (همه مثبت یا همه منفی) و بعد بین گزینه‌ها تصمیم می‌گیریم؛ مثل انتخاب خودرو در یک بازه‌ی قیمت با شاخص‌های زیبایی، مصرف سوخت، راحتی و ایمنی. چند تکنیکی که نام برده شد: AHP، TOPSIS، VIKOR، ELECTRE، و برنامه‌ریزی آرمانی.</p>
+
+<h2 id="design"><span class="n">۶</span>طراحی محصول و نقش عملیات</h2>
+<ul>
+  <li><b>اول طراحی، بعد تولید.</b> ترتیب: نیاز ← تحقیق ← طراحی (ساخت نمونه یا <span class="en">prototype</span>) ← تولید. اگر نمونه جواب داد، به تعداد تقاضا تولید می‌شود.</li>
+  <li>طراحی حین تولید هم پیش می‌آید، ولی بهتر است <b>پیش از تولید</b> باشد تا به مشکل، هزینه‌ی اضافه و دوباره‌کاری نخوریم و بتوانیم با تیراژ بالا تولید کنیم.</li>
+  <li><b>مهندسی معکوس:</b> حرکت از انتها به ابتدا؛ از روی نمونه‌ی موجود، روش ساخت و نقشه را پیدا می‌کنیم. جزو فاز طراحی است.</li>
+</ul>
+<div class="key">📊 <b>طراحی محصول حدود ۷۰ تا ۸۰ درصد هزینه‌ی چرخه‌ی عمر</b> <span class="en">(life cycle)</span> محصول را تعیین می‌کند. پس طراحی محصول و مهندسی عملیات باید ارتباط نزدیک داشته باشند.</div>
+<h3>چهار ایده‌ی کلیدی «طراحی برای…»</h3>
+<div class="grid2">
+  <div class="card"><b>DFM</b><span class="en">Design for Manufacturing</span><br>طراحی برای تولیدپذیری</div>
+  <div class="card"><b>DFA</b><span class="en">Design for Assembly</span><br>طراحی برای مونتاژپذیری</div>
+  <div class="card"><b>DFQ</b><span class="en">Design for Quality</span><br>طراحی برای کیفیت</div>
+  <div class="card"><b>DFR</b><span class="en">Design for Reliability</span><br>طراحی برای قابلیت اطمینان (در اسلاید نیست؛ خودتان اضافه کنید)</div>
+</div>
+
+<h2 id="change"><span class="n">۷</span>مدیریت تغییرات مهندسی <span class="en">(Engineering Change)</span></h2>
+<p>تغییر در <b>نقشه</b> یا در <b>BOM</b> <span class="en">(Bill of Materials)</span>، یعنی فهرست مواد، این اثرها را دارد:</p>
+<ul>
+  <li>تغییر <b>فرایند</b></li>
+  <li>نیاز به ابزار تازه: <b>جیگ و فیکسچر</b> <span class="en">(Jig &amp; Fixture)</span> (در اسلاید جا افتاده؛ خودتان اضافه کنید)</li>
+  <li>تغییر <b>موجودی</b></li>
+  <li>تغییر <b>برنامه‌ی تولید</b></li>
+  <li><b>ریسک عدم انطباق با استانداردها</b></li>
+</ul>
+<div class="key">✅ <b>روش خوب برای مدیریت تغییر:</b> <b>کنترل نسخه‌ها</b>، <b>ارزیابی</b>، <b>زمان‌بندی</b> (توالی عملیات؛ خودِ جابه‌جایی توالی هم می‌تواند تغییر ایجاد کند) و <b>اطلاع‌رسانی</b>.</div>
+
+<h2 id="process"><span class="n">۸</span>طبقه‌بندی فرایندها و انتخاب فناوری</h2>
+<h3>پنج نوع فرایند بر اساس نوع تولید</h3>
+<div class="chain" aria-label="پنج نوع فرایند">
+  <span>پروژه‌ای</span><i>·</i><span>کارگاهی</span><i>·</i><span>دسته‌ای <span class="en">(Batch / Lot)</span></span><i>·</i><span>انبوه</span><i>·</i><span>جریان پیوسته <span class="en">(Continuous)</span></span>
+</div>
+<p>فرایند کارگاهی و دسته‌ای تعریف‌های خیلی نزدیکی دارند. انبوه: تیراژ بالا و تنوع کم؛ جریان پیوسته: تولید بی‌وقفه.</p>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): این پنج نوع معمولاً روی یک طیف چیده می‌شوند: از <b>پروژه‌ای</b> (یک محصول یکتا، مثل ساخت پل یا کشتی) با تنوع بیشینه و حجم کمینه، تا <b>جریان پیوسته</b> (مثل پالایشگاه) با حجم بیشینه و تنوع کمینه.</div>
+<h3>انتخاب فناوری</h3>
+<p>فناوری را بر اساس <b>هزینه و فایده</b> <span class="en">(cost-benefit)</span> و اثرش بر <b>هزینه و کیفیت</b> انتخاب می‌کنیم، و باید یک <b>تعادل</b> برقرار کنیم:</p>
+<table>
+  <tr><th>سرمایه‌گذاری</th><th>هدف</th></tr>
+  <tr><td><b>بالا</b></td><td><b>کاهش هزینه‌ی هر واحد در حجم زیاد</b> (قیمت تمام‌شده پایین‌تر)</td></tr>
+  <tr><td><b>پایین</b></td><td><b>انعطاف بیشتر در حجم کم</b> (تنوع در حجم کمتر اتفاق می‌افتد)</td></tr>
+</table>
+
+<h2 id="cost"><span class="n">۹</span>تحلیل هزینه و حجم</h2>
+<ul>
+  <li><b>هزینه‌ی ثابت</b> <span class="en">(Fixed Cost, F)</span> و <b>هزینه‌ی متغیر</b> <span class="en">(Variable Cost, V)</span>، و از جمع آن‌ها <b>هزینه‌ی کل</b>.</li>
+  <li>هزینه‌هایی مثل استهلاک، سربار، بیمه و مالیات، بالاخره در یکی از این دو دسته قرار می‌گیرند.</li>
+  <li><b>نکته‌ی کلاس:</b> هزینه‌ی <b>آب، برق، گاز و تلفن کارخانه</b> جزو هزینه‌ی <b>ثابت</b> است، چون <b>همیشه وجود دارد</b>، چه مصرف کنی چه نکنی (مثل آبونمان). به مقدار و رقمش ربطی ندارد.</li>
+</ul>
+<div class="card">
+  <span class="formula">C(Q) = F + V × Q</span>
+  <p style="text-align:center;margin:0">F هزینه‌ی ثابت · V هزینه‌ی متغیر هر واحد · Q تعداد</p>
+</div>
+<ul>
+  <li>مثال کلاس: مداد هزار تومان است؛ دو مداد ۲ هزار، سه مداد ۳ هزار؛ یعنی <span class="en">V × Q</span>.</li>
+  <li>چرا <span class="en">C(Q)</span> و نه فقط <span class="en">TC</span>؟ هر دو درست است؛ <span class="en">C(Q)</span> نشان می‌دهد هزینه‌ی کل <b>تابعی از تعداد</b> است.</li>
+  <li><b>نقطه‌ی سربه‌سر</b> <span class="en">(Break-even Point)</span> از برابر قرار دادن هزینه‌ها به دست می‌آید.</li>
+  <li>محاسبه‌ی <b>قیمت تمام‌شده</b> با همین روابط ساده، از مهم‌ترین کارهای شرکت‌هاست.</li>
+</ul>
+<div class="ai">🤖 پیش‌نگاه (گفته‌نشده در کلاس): در کتاب‌ها نقطه‌ی سربه‌سر معمولاً جایی است که <b>درآمد کل = هزینه‌ی کل</b> (P قیمت فروش هر واحد):
+  <span class="formula" style="font-size:1.05rem">P × Q = F + V × Q</span>
+  <span class="formula" style="font-size:1.05rem">Q* = F ÷ (P − V)</span>
+  همچنین در حسابداری، آب و برق را گاهی «نیمه‌متغیر» می‌دانند؛ ولی ملاک امتحان توضیح کلاس است.</div>
+
+<h2 id="layout"><span class="n">۱۰</span>چیدمان: مقدمه</h2>
+<p><b>چیدمان</b> <span class="en">(Layout)</span> یا جانمایی یعنی نحوه‌ی استقرار ماشین‌آلات و ایستگاه‌ها. سه نوع دارد:</p>
+<div class="grid3">
+  <div class="card"><b>کارگاهی</b><span class="en">Job Shop</span></div>
+  <div class="card"><b>خطی</b><span class="en">Line Flow</span></div>
+  <div class="card"><b>سلولی</b><span class="en">Cellular Manufacturing</span></div>
+</div>
+<h3>چهار هدف چیدمان</h3>
+<ol>
+  <li>کاهش جابه‌جایی‌های <b>غیرضروری</b></li>
+  <li>کاهش <b>فاصله‌ی حمل مواد</b></li>
+  <li>کاهش <b>زمان‌های انتظار</b> <span class="en">(Waiting Time)</span></li>
+  <li>افزایش <b>جریان تولید</b></li>
+</ol>
+<p>(حذف اتلاف‌ها هم در همین دسته است.) <b>جلسه‌ی بعد:</b> ویژگی‌ها و مزایای هر چیدمان، مقایسه‌ی دوبه‌دو و اینکه کدام پیشنهاد می‌شود.</p>
+
+<h2 id="mistakes"><span class="n">۱۱</span>اشتباه‌های رایج</h2>
+<ul>
+  <li><b>«هر پنج معیار رقابت باید بیشینه شوند.»</b> نه؛ هزینه باید کمینه شود.</li>
+  <li><b>«استراتژی عملیات مستقل از استراتژی کسب‌وکار نوشته می‌شود.»</b> نه؛ باید در راستای آن باشد.</li>
+  <li><b>«برای بازار حساس به زمان، باید هزینه را بهینه کرد.»</b> جابه‌جا نکنید: زمان ← کاهش Setup، برنامه‌ریزی دقیق، ذخیره‌ی مواد کلیدی؛ قیمت ← بهینه‌سازی هزینه و کاهش ضایعات.</li>
+  <li><b>«قیمت پایین و انعطاف بالا را می‌شود هم‌زمان داشت.»</b> معمولاً در تضادند؛ تیراژ بالا تنوع و انعطاف را کم می‌کند.</li>
+  <li><b>«اول تولید، بعد طراحی.»</b> نه؛ اول طراحی، بعد تولید.</li>
+  <li><b>«آب و برق کارخانه هزینه‌ی متغیر است.»</b> طبق کلاس، ثابت است، چون همیشه وجود دارد.</li>
+  <li><b>«در تحلیل هزینه، فقط هزینه‌ی متغیر به تعداد بستگی دارد پس هزینه‌ی کل به تعداد ربطی ندارد.»</b> نه؛ C(Q) تابعی از Q است.</li>
+</ul>
+
+<h2 id="quiz"><span class="n">۱۲</span>خودآزمایی</h2>
+<details><summary>۱. استراتژی عملیات چیست؟</summary>
+  <p class="ans">اینکه سازمان چگونه از قابلیت‌ها و توانمندی‌های عملیاتی خود استفاده کند تا به مزیت رقابتی برسد.</p></details>
+<details><summary>۲. پنج معیار رقابت را نام ببرید. کدام کاهشی است؟</summary>
+  <p class="ans">هزینه، کیفیت، سرعت، قابلیت اطمینان، انعطاف‌پذیری. هزینه کاهشی است و بقیه افزایشی.</p></details>
+<details><summary>۳. شرط رسیدن به هر پنج معیار چیست؟</summary>
+  <p class="ans">برنامه‌های عملیاتی در راستای استراتژی و برنامه‌های کسب‌وکار باشند.</p></details>
+<details><summary>۴. اگر مشتری برای تحویل سریع ارزش قائل باشد، عملیات روی چه چیزی تمرکز می‌کند؟ و اگر قیمت مهم‌تر باشد؟</summary>
+  <p class="ans">تحویل سریع: سرعت و قابلیت اطمینان. قیمت: طراحی هزینه‌محور.</p></details>
+<details><summary>۵. شش مرحله‌ی تدوین استراتژی عملیات را به ترتیب بنویسید.</summary>
+  <p class="ans">تحلیل مشتری و بازار؛ تحلیل داخلی عملیات (منابع، محدودیت‌ها، قابلیت‌ها)؛ تعیین اولویت‌ها و اهداف؛ طراحی سیستم مطابق اهداف؛ تعریف معیار و شاخص و پایش؛ بهبود مستمر.</p></details>
+<details><summary>۶. برای بازار حساس به زمان تحویل، سه اقدام عملیاتی نام ببرید.</summary>
+  <p class="ans">کاهش زمان Setup، سرمایه‌گذاری در برنامه‌ریزی دقیق و منظم، ذخیره‌ی مواد ضروری و کلیدی.</p></details>
+<details><summary>۷. برای بازار حساس به قیمت چه می‌کنیم؟</summary>
+  <p class="ans">بهینه‌سازی هزینه تا قیمت پایین بیاید، و کاهش ضایعات، دورریز و دوباره‌کاری، با حفظ کیفیت.</p></details>
+<details><summary>۸. چرا قیمت و انعطاف‌پذیری در تضادند؟</summary>
+  <p class="ans">برای کاهش قیمت تیراژ را بالا می‌بریم؛ تیراژ بالا تنوع و در نتیجه انعطاف‌پذیری را کم می‌کند.</p></details>
+<details><summary>۹. طراحی محصول چه سهمی از هزینه‌ی چرخه‌ی عمر دارد؟ چهار «طراحی برای…» را نام ببرید.</summary>
+  <p class="ans">حدود ۷۰ تا ۸۰ درصد. DFM (تولیدپذیری)، DFA (مونتاژپذیری)، DFQ (کیفیت)، DFR (قابلیت اطمینان).</p></details>
+<details><summary>۱۰. تغییر در نقشه یا BOM چه اثرهایی دارد و روش خوب مدیریت آن چیست؟</summary>
+  <p class="ans">اثرها: تغییر فرایند، نیاز به جیگ و فیکسچر، تغییر موجودی، تغییر برنامه‌ی تولید، ریسک عدم انطباق با استانداردها. روش: کنترل نسخه‌ها، ارزیابی، زمان‌بندی، اطلاع‌رسانی.</p></details>
+<details><summary>۱۱. پنج نوع فرایند بر اساس نوع تولید کدام‌اند؟ کدام دو خیلی شبیه هم‌اند؟</summary>
+  <p class="ans">پروژه‌ای، کارگاهی، دسته‌ای (Batch/Lot)، انبوه، جریان پیوسته. کارگاهی و دسته‌ای.</p></details>
+<details><summary>۱۲. هزینه‌ی کل یک کارخانه با هزینه‌ی ثابت ۵۰ میلیون و هزینه‌ی متغیر ۲ میلیون برای هر واحد، برای ۱۰ واحد چقدر است؟</summary>
+  <p class="ans">C(Q) = F + V×Q = ۵۰ + ۲×۱۰ = ۷۰ میلیون.</p></details>
+<details><summary>۱۳. چهار هدف چیدمان را نام ببرید.</summary>
+  <p class="ans">کاهش جابه‌جایی‌های غیرضروری، کاهش فاصله‌ی حمل مواد، کاهش زمان انتظار، افزایش جریان تولید.</p></details>
+
+<h2 id="summary"><span class="n">۱۳</span>جمع‌بندی</h2>
+<div class="card">
+  <p>استراتژی عملیات یعنی استفاده از توانمندی‌های عملیاتی برای رسیدن به مزیت رقابتی، با پنج معیار: هزینه (کمینه)، کیفیت، سرعت، قابلیت اطمینان و انعطاف‌پذیری (بیشینه). برنامه‌ی عملیات باید در راستای کسب‌وکار و مطابق اولویت مشتری باشد، و در شش مرحله تدوین می‌شود: تحلیل مشتری و بازار، تحلیل داخلی، اولویت و هدف، طراحی سیستم، شاخص و پایش، بهبود مستمر. یک کارخانه می‌تواند برای بازار حساس به قیمت و بازار حساس به زمان، دو برنامه‌ی متفاوت داشته باشد. اول طراحی، بعد تولید؛ طراحی ۷۰ تا ۸۰ درصد هزینه‌ی چرخه‌ی عمر را تعیین می‌کند. تغییر مهندسی را با کنترل نسخه، ارزیابی، زمان‌بندی و اطلاع‌رسانی مدیریت می‌کنیم. فرایندها پنج نوع‌اند، و هزینه‌ی کل C(Q) = F + V×Q است. سه نوع چیدمان داریم که جلسه‌ی بعد مقایسه می‌شوند.</p>
+</div>
+
+<h3>کارهای این هفته</h3>
+<ul class="check">
+  <li>پنج معیار رقابت و جهت هر کدام (↑ یا ↓) را حفظ کنید.</li>
+  <li>شش مرحله‌ی تدوین را به ترتیب بنویسید.</li>
+  <li>جدول «یک کارخانه، دو بازار» را بدون نگاه بازسازی کنید.</li>
+  <li>DFR و جیگ و فیکسچر را به یادداشت اسلایدها اضافه کنید.</li>
+  <li>فرمول هزینه‌ی کل را با یک مثال عددی تمرین کنید.</li>
+  <li>برای جلسه‌ی بعد، سه چیدمان کارگاهی، خطی و سلولی را یک بار بخوانید.</li>
+</ul>
+
+<footer>ساخته‌شده با کمک هوش مصنوعی از متن جلسه‌ی ۵ · بخش‌های «🤖 پیش‌نگاه» در کلاس گفته نشده‌اند · مخزن مطالعه‌ی ارشد</footer>
+</main>
+</body>
+</html>
